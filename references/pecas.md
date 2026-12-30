@@ -44,10 +44,16 @@ ocupa o espaço que sobra. Se não couber, as linhas encolhem; se ainda não cou
   As partes se combinam como o jogo quiser, menos em `escrever`. Em um campo, `aviso` diz em amarelo o que falta corrigir: `'Comece com M'`.
 - `marcadas`: os `id` escolhidos, `[]` se nenhum. `travada="1"`, depois de confirmar: só o escolhido fica aceso. Em `escrever`, `valores` é
   `{ id: texto }`.
-- Em `ordenar`, a pessoa também pode tocar no texto para corrigir, se a tela passar `corrige`, uma função que recebe o `id`.
+- **Ordenar e corrigir:** com `corrige`, uma função que recebe o `id`, tocar no texto de uma linha avisa o jogo, que abre a escrita nela. Até 10 px
+  de movimento é toque; mais que isso, arrasto. Sem `corrige`, o texto não responde.
+- **De ordenar para escrever e voltar:** é a mesma tela, e só o `tipo` muda. O texto e a ordem ficam com o jogo: `escreve(id, texto)`, com `valores`, e
+  `ordena(ids)`, com `itens` na ordem nova. `foco`, o `id` da linha tocada, abre já com o cursor nela.
 - **A tela é só isso?** `PecaTelaLista` traz o topo, o título com instrução, a lista, quem está pronto e o botão. Ela já tem as margens, então vai
   em `<div style="position: absolute; inset: 0">`. Em `jogo`: `rodada`, `parte`, `segundos` (sempre; `''` tira o tempo), `titulo`, `texto`, `rotulo`, `tipo`, `limite` (o máximo em `varias`, opcional), `itens`,
-  `botao` e, para depois de confirmar, `enviado`, `marcadas`, `enviou`, `tituloDepois`, `textoDepois`, `total`, `prontos`, `entra`, `um`, `muitos`.
+  `botao` (sem ele, a lista fica com o lugar) e, para depois de confirmar, `enviado`, `marcadas`, `enviou`, `tituloDepois`, `textoDepois`, `total`, `prontos`, `entra`, `um`, `muitos`.
+- Também em `jogo`: `corrige`, `ordena`, `escreve`, `valores` e `foco`, como acima; `envia()`, com `enviado`, se quem guarda o envio é o jogo; `teclado`, para
+  mostrar o do telefone, com `tecla` (`enviar`, `seguinte` ou `pronto`), a última tecla, e `teclou()`, o que ela faz.
+- **Só esperar:** no tipo `ler`, `enviado` põe a barra com o texto de `enviou` no lugar do botão, embaixo de quem está pronto.
 - **Ficam de fora:** cenas com tempo próprio, como votos que chegam um a um, a votação com `PecaLinhaVotos` e listas que seguem a mais nova.
 
 A linha da própria pessoa, em qualquer lista no celular, é sempre o cartão roxo do app, nunca uma borda ou um desenho do jogo:
