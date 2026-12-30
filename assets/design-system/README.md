@@ -15,7 +15,7 @@ Peças de partida sem desenho próprio, todas em `@/design-system`:
 - Texto que encolhe para caber em uma linha: `fitLine`.
 - O que fazer agora: `MatchTitle`, um título em azul e uma frase, com até duas linhas cada um. O que vem abaixo se adapta à altura dele.
 - Área de escrita que para acima do teclado: `useTypingArea`.
-- Lista de uma partida, de até 12: `MatchListScreen` para a tela inteira, `MatchList` só para a lista. Escolher, marcar, ordenar, escrever ou ler, com linhas sempre da mesma altura.
+- Lista de uma partida, de até 12: `MatchListScreen` para a tela inteira, `MatchList` só para a lista. Escolher, marcar, ordenar, escrever ou ler, com linhas sempre da mesma altura. Ao ordenar, `onEdit` deixa tocar no texto para corrigir: o jogo troca a lista para escrever, na mesma tela, e volta.
 - Outra lista que rola dentro da tela: classe `scroll-list`.
 
 ## Como falar

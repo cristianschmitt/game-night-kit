@@ -20,34 +20,42 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.92}
 <div style="font-family: 'DM Sans', sans-serif; color: #F4F2FA; box-sizing: border-box; position: relative; background: #0A0912; width: {{largura}}; height: {{alturaTela}}; padding: {{margens}}; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
 <div style="flex: none; height: 50px"><dc-import name="PecaTopo" letra="{{j.letra}}" titulo="{{j.rodada}}" subtitulo="{{j.parte}}" segundos="{{j.segundos}}" menu="{{j.menu}}" hint-size="374px,50px"></dc-import></div>
 <div style="flex: none"><dc-import name="PecaPedido" titulo="{{pede}}" texto="{{explica}}" hint-size="374px,64px"></dc-import></div>
-<div style="flex: 1; min-height: 0; position: relative"><dc-import name="PecaLista" dentro="1" rotulo="{{j.rotulo}}" itens="{{j.itens}}" tipo="{{tipo}}" marcadas="{{marcadas}}" valores="{{valores}}" pega="{{j.pega}}" pega-y="{{j.pegaY}}" foco="{{j.foco}}" travada="{{travada}}" toca="{{toca}}" escreve="{{escreve}}" hint-size="100%,100%"></dc-import></div>
+<div onKeyDown="{{enter}}" style="flex: 1; min-height: 0; position: relative"><dc-import name="PecaLista" dentro="1" rotulo="{{j.rotulo}}" itens="{{itens}}" tipo="{{tipo}}" marcadas="{{marcadas}}" valores="{{valores}}" pega="{{j.pega}}" pega-y="{{j.pegaY}}" foco="{{j.foco}}" travada="{{travada}}" toca="{{toca}}" escreve="{{escreve}}" corrige="{{j.corrige}}" ordena="{{ordena}}" hint-size="100%,100%"></dc-import></div>
 <sc-if value="{{espera}}" hint-placeholder-val="{{false}}"><div style="flex: none"><dc-import name="PecaProntos" total="{{j.total}}" prontos="{{j.prontos}}" entra="{{j.entra}}" um="{{j.um}}" muitos="{{j.muitos}}" hint-size="374px,72px"></dc-import></div></sc-if>
-<footer style="flex: none; display: flex; gap: 8px"><sc-for list="{{botoes}}" as="b" hint-placeholder-count="1"><button type="button" disabled="{{b.parado}}" onClick="{{b.vai}}" style="flex: {{b.largura}}; height: 52px; box-sizing: border-box; border: {{b.borda}}; border-radius: 26px; background: {{b.fundo}}; color: {{b.tinta}}; font: 700 17px 'DM Sans', sans-serif">{{b.nome}}</button></sc-for><sc-if value="{{enviado}}" hint-placeholder-val="{{false}}"><div role="status" style="flex: 1; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 26px; background: #15131E; font-size: 17px; color: #A9A5B8">{{j.enviou}}</div></sc-if></footer>
-<sc-if value="{{teclado}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 270px"><dc-import name="PecaTeclado" hint-size="390px,270px"></dc-import></div></sc-if>
+<sc-if value="{{rodape}}" hint-placeholder-val="{{true}}"><footer style="flex: none; display: flex; gap: 8px"><sc-for list="{{botoes}}" as="b" hint-placeholder-count="1"><button type="button" disabled="{{b.parado}}" onClick="{{b.vai}}" style="flex: {{b.largura}}; height: 52px; box-sizing: border-box; border: {{b.borda}}; border-radius: 26px; background: {{b.fundo}}; color: {{b.tinta}}; font: 700 17px 'DM Sans', sans-serif">{{b.nome}}</button></sc-for><sc-if value="{{enviado}}" hint-placeholder-val="{{false}}"><div role="status" style="flex: 1; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 26px; background: #15131E; font-size: 17px; color: #A9A5B8">{{j.enviou}}</div></sc-if></footer></sc-if>
+<sc-if value="{{teclado}}" hint-placeholder-val="{{false}}"><div onClick="{{j.teclou}}" style="position: absolute; left: 0; right: 0; bottom: 0; height: 270px"><dc-import name="PecaTeclado" tecla="{{tecla}}" hint-size="390px,270px"></dc-import></div></sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"tela": {"editor": "text", "default": "comum"}, "jogo": {"editor": null}, "$preview": {"width": 390, "height": 844}}'>
 // What a game gives when it uses this screen. Everything else is the same in every game.
+// `tipo`, `foco` and `teclado` may change while the screen is open. What the game wants to keep, it is told, and gives back:
+// `escreve(id, texto)` with `valores`, `ordena(ids)` with `itens` in that order, `envia()` with `enviado`. Without them, the screen keeps it.
+// `corrige(id)`: a text was touched while putting in order. `tecla` is the last key of the keyboard, and `teclou()` says that it was used.
 const EXEMPLO = { rodada: 'Rodada 1 de 4', segundos: '30', titulo: 'Título', texto: 'Instrução', rotulo: 'Opções', tipo: 'uma', botao: 'Botão', enviou: 'Confirmado', tituloDepois: 'Espere os outros', textoDepois: 'Instrução', total: '4', prontos: '1 3', entra: '3', um: 'pronto', muitos: 'prontos', itens: [1, 2, 3, 4].map((n) => ({ id: 'o' + n, palavra: 'Opção ' + n })) };
 const TELAS = { comum: { l: 390, a: 844, m: '20px 8px 28px' }, pequeno: { l: 375, a: 667, m: '20px 8px 20px' } };
 class Component extends DCLogic {
-state = { marcadas: null, enviado: null, valores: null };
+state = { marcadas: null, enviado: null, valores: null, ordem: null };
 renderVals() {
 const j = this.props.jogo ?? EXEMPLO, t = TELAS[this.props.tela] ?? TELAS.comum;
-const marcadas = this.state.marcadas ?? j.marcadas ?? [], tipo = j.tipo || 'uma', limite = tipo === 'uma' ? 1 : j.limite, valores = this.state.valores ?? j.valores ?? {}, enviado = tipo !== 'ler' && (this.state.enviado ?? !!j.enviado);
-const envia = () => this.setState({ enviado: true });
+const marcadas = this.state.marcadas ?? j.marcadas ?? [], tipo = j.tipo || 'uma', limite = tipo === 'uma' ? 1 : j.limite, valores = (j.escreve ? null : this.state.valores) ?? j.valores ?? {};
+// To read there is nothing to send: only the game says that it was sent, and the bar takes the place of the button.
+const enviado = tipo === 'ler' || j.envia ? !!j.enviado : this.state.enviado ?? !!j.enviado;
+const envia = j.envia ? () => j.envia() : () => this.setState({ enviado: true });
+const { ordem } = this.state, lugar = (i) => (ordem.includes(i.id) ? ordem.indexOf(i.id) : ordem.length), itens = ordem && !j.ordena ? [...j.itens].sort((a, b) => lugar(a) - lugar(b)) : j.itens;
 const roxo = { largura: j.segundo ? 2 : 1, borda: '0', fundo: '#A47CFF', tinta: '#170C2E', vai: envia };
 // To order there is always an answer; to write, every field has to have something.
 const falta = tipo === 'uma' || tipo === 'varias' ? marcadas.length === 0 : tipo === 'escrever' && j.itens.some((i) => !valores[i.id]?.trim());
 const teclado = !!j.teclado && !enviado;
-return {
-j, marcadas, enviado, largura: t.l + 'px', alturaTela: t.a + 'px', margens: teclado ? '20px 8px 280px' : t.m, teclado, tipo, valores, escreve: (id, v) => this.setState({ valores: { ...valores, [id]: v } }),
-pede: enviado ? j.tituloDepois : j.titulo, explica: enviado ? j.textoDepois : j.texto,
-travada: enviado ? '1' : '0', espera: enviado || !!j.esperaSempre,
-toca: (id) => this.setState({ marcadas: marcadas.includes(id) ? marcadas.filter((m) => m !== id) : limite ? [...marcadas, id].slice(-limite) : [...marcadas, id] }),
-botoes: enviado ? [] : [
+const botoes = enviado || !j.botao ? [] : [
 ...(j.segundo ? [{ nome: j.segundo, largura: 1, borda: '1px solid #45404F', fundo: 'transparent', tinta: '#F4F2FA', vai: envia }] : []),
-{ nome: j.botao, ...roxo, ...(falta && { parado: true, fundo: '#211E2D', tinta: '#8A8599', vai: undefined }) }],
+{ nome: j.botao, ...roxo, ...(falta && { parado: true, fundo: '#211E2D', tinta: '#8A8599', vai: undefined }) }];
+return {
+j, marcadas, enviado, largura: t.l + 'px', alturaTela: t.a + 'px', margens: teclado ? '20px 8px 280px' : t.m, teclado, tipo, valores, itens, tecla: j.tecla ?? 'enviar', enter: j.teclou && ((e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') j.teclou(); }),
+ordena: j.ordena ?? ((ids) => this.setState({ ordem: ids })), escreve: j.escreve ?? ((id, v) => this.setState({ valores: { ...valores, [id]: v } })),
+pede: (enviado && j.tituloDepois) || j.titulo, explica: (enviado && j.textoDepois) || j.texto,
+travada: enviado && tipo !== 'ler' ? '1' : '0', espera: enviado || !!j.esperaSempre,
+toca: (id) => this.setState({ marcadas: marcadas.includes(id) ? marcadas.filter((m) => m !== id) : limite ? [...marcadas, id].slice(-limite) : [...marcadas, id] }),
+botoes, rodape: enviado || botoes.length > 0,
 };
 }
 }

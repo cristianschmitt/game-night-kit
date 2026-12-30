@@ -19,7 +19,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.92}
 </helmet>
 <ol aria-label="{{rotulo}}" role="{{papel}}" ref="{{lista}}" style="list-style: none; margin: 0; padding: 0; box-sizing: border-box; {{lugar}}; display: flex; flex-direction: column; gap: {{vao}}; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; isolation: isolate"><sc-if value="{{parada}}" hint-placeholder-val="{{true}}"><sc-for list="{{linhas}}" as="l" hint-placeholder-count="12"><li style="flex: none"><dc-import name="PecaEscolha" tipo="{{tipo}}" palavra="{{l.palavra}}" nota="{{l.nota}}" emoji="{{l.emoji}}" cor="{{l.cor}}" numero="{{l.numero}}" valor="{{l.valor}}" aviso="{{l.aviso}}" minha="{{l.minha}}" marcada="{{l.marcada}}" pega="{{l.pega}}" foco="{{l.foco}}" travada="{{travada}}" altura="{{l.altura}}" apertada="{{apertada}}" fim="{{l.fim}}" maximo="{{maximo}}" toca="{{l.toca}}" muda="{{l.muda}}" foca="{{l.foca}}" tecla="{{l.tecla}}" hint-size="100%,48px"></dc-import></li></sc-for></sc-if><sc-if value="{{ordena}}" hint-placeholder-val="{{false}}"><sc-if value="{{temVaga}}" hint-placeholder-val="{{false}}"><li aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: {{altura}}px; box-sizing: border-box; padding: 0 12px; border: 2px dashed #A47CFF; border-radius: 32px; display: flex; align-items: center; transform: translateY({{vaga}}px)"><span style="width: 26px; text-align: center; font: 700 20px 'Space Grotesk', sans-serif; color: #A47CFF">{{lugarVago}}</span></li></sc-if><sc-for list="{{linhas}}" as="l" hint-placeholder-count="10"><li onPointerDown="{{l.pegar}}" style="position: absolute; left: 0; right: 0; top: 0; border-radius: 32px; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: {{gesto}}; box-shadow: {{l.sombra}}; z-index: {{l.z}}; transform: translateY({{l.y}}px) scale({{l.escala}}); transition: {{l.anima}}"><dc-import name="PecaEscolha" tipo="{{tipo}}" palavra="{{l.palavra}}" nota="{{l.nota}}" emoji="{{l.emoji}}" cor="{{l.cor}}" numero="{{l.numero}}" valor="{{l.valor}}" aviso="{{l.aviso}}" minha="{{l.minha}}" marcada="{{l.marcada}}" pega="{{l.pega}}" foco="{{l.foco}}" travada="{{travada}}" altura="{{l.altura}}" apertada="{{apertada}}" fim="{{l.fim}}" maximo="{{maximo}}" toca="{{l.toca}}" muda="{{l.muda}}" foca="{{l.foca}}" tecla="{{l.tecla}}" corrige="{{l.corrige}}" hint-size="100%,48px"></dc-import></li></sc-for></sc-if></ol>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"tipo": {"editor": "enum", "options": ["uma", "varias", "ordenar", "escrever", "ler"], "default": "uma"}, "rotulo": {"editor": "text", "default": "Lista"}, "travada": {"editor": "text", "default": "0"}, "dentro": {"editor": "text", "default": "0"}, "itens": {"editor": null}, "marcadas": {"editor": null}, "valores": {"editor": null}, "toca": {"editor": null}, "escreve": {"editor": null}, "corrige": {"editor": null}, "pega": {"editor": null}, "pegaY": {"editor": null}, "foco": {"editor": null}, "$preview": {"width": 374, "height": 510}}'>
+<script type="text/x-dc" data-dc-script data-props='{"tipo": {"editor": "enum", "options": ["uma", "varias", "ordenar", "escrever", "ler"], "default": "uma"}, "rotulo": {"editor": "text", "default": "Lista"}, "travada": {"editor": "text", "default": "0"}, "dentro": {"editor": "text", "default": "0"}, "itens": {"editor": null}, "marcadas": {"editor": null}, "valores": {"editor": null}, "toca": {"editor": null}, "escreve": {"editor": null}, "corrige": {"editor": null}, "ordena": {"editor": null}, "pega": {"editor": null}, "pegaY": {"editor": null}, "foco": {"editor": null}, "$preview": {"width": 374, "height": 510}}'>
 const GENTE = [['🦊', '#BFA8FF', 'viagem, passeio'], ['🐼', '#F2BF4B', 'férias, biquíni'], ['🦄', '#7BDDB0', 'areia, concha'], ['🐸', '#FF9C8C', 'sol, mar'], ['🐯', '#FFB86B', 'balde, castelo'], ['🐙', '#8FD0FF', 'onda, guarda-sol'], ['🐨', '#A9C4FF', 'calor, sorvete'], ['🐰', '#FFA9D0', 'chinelo, toalha'], ['🐵', '#D9C27A', 'coco, canudo'], ['🐝', '#9BE3E8', 'verão, bronzeado'], ['🐧', '#C7B8F0', 'peixe, caranguejo'], ['🦁', '#F5A98B', 'surfe, prancha']]
 .map(([emoji, cor, nota], i) => ({ id: 'j' + (i + 1), palavra: 'Jogador ' + (i + 1), emoji, cor, nota, minha: i === 2 }));
 
@@ -56,9 +56,20 @@ this.viu.observe(no, { childList: true, subtree: true, characterData: true });
 document.fonts.ready.then(olha);
 this.olha.observe(no);
 };
-componentWillUnmount() { this.olha?.disconnect(); this.viu?.disconnect(); this.solta?.(); }
+// The game opened the writing in another line: the field takes the focus, in the middle of what is in sight.
+componentDidUpdate(antes) {
+const { foco, tipo } = this.props;
+if (antes.foco === foco && antes.tipo === tipo) return;
+if (antes.foco !== foco) this.setState({ foco: foco ?? null });
+clearTimeout(this.vez);
+if (tipo !== 'escrever' || !foco) return;
+this.vez = setTimeout(() => { const linha = this.no?.children[this.itens().findIndex((i) => i.id === foco)], campo = linha?.querySelector('input'); if (!campo) return; campo.focus({ preventScroll: true }); campo.setSelectionRange(campo.value.length, campo.value.length); this.no.scrollTop = linha.offsetTop - (this.no.clientHeight - linha.offsetHeight) / 2; }, 60);
+}
+componentWillUnmount() { clearTimeout(this.vez); this.olha?.disconnect(); this.viu?.disconnect(); this.solta?.(); }
 itens() { return this.props.itens ?? GENTE.filter((g) => !g.minha); }
-ordem() { return this.state.ordem ?? this.itens().map((i) => i.id); }
+// With `ordena`, the order is of who uses the list: it comes in `itens`, and each new one is told there.
+ordem() { return (this.props.ordena ? null : this.state.ordem) ?? this.itens().map((i) => i.id); }
+guarda(ordem) { if (!this.props.ordena) this.setState({ ordem }); else if (ordem.join() !== this.ordem().join()) this.props.ordena(ordem); }
 poe(id, lugar) { const n = this.itens().length, ordem = this.ordem().filter((o) => o !== id); ordem.splice(Math.max(0, Math.min(n - 1, lugar)), 0, id); return ordem; }
 pegar(id, e, passo, rola) {
 // When the list scrolls, only the handle picks a row up: the rest of it is for scrolling.
@@ -71,7 +82,7 @@ if (!toque) e.preventDefault();
 const no = this.no, caixa = no.getBoundingClientRect(), escala = caixa.height / no.offsetHeight || 1;
 const lugar = (y) => (y - caixa.top) / escala + no.scrollTop, dentro = lugar(e.clientY) - this.ordem().indexOf(id) * passo;
 let dedo = e.clientY;
-const vai = () => { const y = Math.max(-6, Math.min((this.itens().length - 1) * passo + 6, lugar(dedo) - dentro)); this.setState({ pega: id, y, ordem: this.poe(id, Math.round(y / passo)) }); };
+const vai = () => { const y = Math.max(-6, Math.min((this.itens().length - 1) * passo + 6, lugar(dedo) - dentro)); this.setState({ pega: id, y }); this.guarda(this.poe(id, Math.round(y / passo))); };
 const mover = (m) => { if (solto) { if (Math.hypot(m.clientX - e.clientX, m.clientY - e.clientY) <= 10) return; this.escorregou = true; if (!arrasta) return; solto = false; } dedo = m.clientY; vai(); };
 // Near an end, the list goes on by itself.
 const anda = setInterval(() => { if (solto) return; const la = (dedo - caixa.top) / escala, antes = no.scrollTop; if (la < 36) no.scrollTop -= 6; else if (la > no.clientHeight - 36) no.scrollTop += 6; if (no.scrollTop !== antes) vai(); }, 16);
@@ -89,7 +100,10 @@ const alto = Math.max(0, ...this.state.textos);
 // All the rows are alike, as tall as the tallest one needs, so that a touch always lands where it is expected.
 const textos = itens.map(() => alto);
 // Once the rows got lower, they stay so until something changes: lower letters may fit where the others do not.
-const chave = JSON.stringify([this.state.espaco, this.state.largura, tipo, travada, itens]);
+// While they change places, each one stays where it was in the page, and only what is seen moves.
+this.fila = [...(this.fila ?? []).filter((id) => itens.some((i) => i.id === id)), ...itens.map((i) => i.id).filter((id) => !this.fila?.includes(id))];
+const postos = ordena && p.ordena ? this.fila.map((id) => itens.find((i) => i.id === id)) : itens;
+const chave = JSON.stringify([this.state.espaco, this.state.largura, tipo, travada, postos]);
 if (chave !== this.chave) { this.chave = chave; this.apertada = false; }
 const m = mede(this.state.espaco, textos, tipo === 'ler' || travada ? LER : TOCAR, this.apertada);
 this.apertada = m.apertada;
@@ -101,11 +115,11 @@ lista: this.lista, rotulo: p.rotulo || 'Lista', papel: tipo === 'uma' ? 'radiogr
 // Inside a screen it takes the room that is left, whatever is above and below.
 lugar: p.dentro === '1' ? 'position: absolute; inset: 0' : 'position: relative; width: 374px; height: 510px',
 altura: m.altura.toFixed(2), apertada: m.apertada ? '1' : '0', maximo: String(Math.max(0, ...itens.map(quantos))), vao: m.vao + 'px', gesto: m.rola ? 'pan-y' : 'none', temVaga: ordena && vaga >= 0, vaga: vaga * passo, lugarVago: vaga + 1,
-linhas: itens.map((i, n) => {
+linhas: postos.map((i, n) => {
 const lugar = ordena ? ordem.indexOf(i.id) : n, na = pega === i.id;
 return { ...i, altura: m.altura.toFixed(2), minha: i.minha ? '1' : '0', marcada: marcadas.includes(i.id) ? '1' : '0', pega: na ? '1' : '0', foco: foco === i.id && !travada ? '1' : '0', valor: valores[i.id] ?? '',
 numero: ordena || i.numero ? (na ? ' ' : String(lugar + 1)) : undefined, toca: () => toca(i.id), muda: (e) => escreve(i.id, e.target.value), foca: () => this.setState({ foco: i.id }),
-tecla: (e) => { const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (d) { e.preventDefault(); this.setState({ ordem: this.poe(i.id, lugar + d) }); } },
+tecla: (e) => { const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (d) { e.preventDefault(); this.guarda(this.poe(i.id, lugar + d)); } },
 // The text was touched, not dragged. From the keyboard or a screen reader there is no finger to slip.
 corrige: ordena && !travada && p.corrige ? (e) => { if (e.detail === 0 || !(this.escorregou || this.solta)) p.corrige(i.id); } : undefined,
 pegar: travada ? undefined : (e) => this.pegar(i.id, e, passo, m.rola),

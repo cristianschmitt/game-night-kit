@@ -747,6 +747,8 @@ Uma lista de até 12, em qualquer jogo, de pessoas ou de palavras. O jogo diz o 
 
 - `kind`: `one` (círculo), `many` (quadrado; `limit` é o máximo), `order` (número e barrinhas), `write` (um campo por linha) e `read`.
 - Cada item tem `text` e, se quiser, `number`, `person`, `note` (frase embaixo) e `end`, o que vai no fim, sempre à direita: `votes`, `done` e `of` (pontinhos), `value` ou `text`. Tudo se combina, menos em `write`.
+- `onEdit`, opcional em `order`: tocar no texto, sem arrastar, avisa qual linha corrigir, e o jogo abre a escrita nela.
+- Mais de 6 pontinhos ficam em duas fileiras, metade em cada.
 - `mine` é a linha da pessoa deste celular, em roxo, e não pode ser escolhida.
 - `locked`, depois de confirmar: nada responde ao toque, e só o escolhido fica aceso.
 - Todas as linhas têm a mesma altura, a da maior. Sem espaço, encolhem; se não basta, a lista rola, com 1/3 da próxima à vista.
@@ -766,7 +768,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => {
       return h("div", { className: "grid w-full gap-4" }, [
         list({ label: "Escolher uma", kind: "one", items: rows, chosen: ["2"] }),
         list({ label: "Marcar v\xE1rias", kind: "many", items: words, chosen: ["Miau", "Mosquito"] }),
-        list({ label: "Ordenar", kind: "order", items: words }),
+        list({ label: "Ordenar", kind: "order", items: words, onEdit: nothing }),
         list({
           label: "S\xF3 ler",
           kind: "read",
@@ -788,7 +790,8 @@ A tela inteira de uma partida com uma lista de até 12: título com instrução,
 - `title` e `text` seguem a regra do `MatchTitle`.
 - `list` recebe tudo que a `MatchList` aceita.
 - `ready`, opcional, recebe tudo que o `ReadyPeople` aceita.
-- Dentro vão os botões, ou a `StatusBar` no lugar deles.
+- Dentro vão os botões, ou a `StatusBar` no lugar deles. Sem nada, como ao escrever, a lista fica com o lugar.
+- O tipo da lista pode mudar com a tela aberta, como de ordenar para escrever em uma linha e voltar: o texto e a ordem são do jogo.
 
 ```html
 <!-- @dsCard group="Partida" height=700 -->
