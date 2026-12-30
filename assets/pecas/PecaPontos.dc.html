@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tutorial: um grupo da pontuação</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0A0912}
+a{color:inherit;text-decoration:none}a:hover{opacity:.92}
+</style>
+</helmet>
+<section style="font-family: 'DM Sans', sans-serif; color: #F4F2FA; box-sizing: border-box; width: 100%"><div style="margin-bottom: 11px"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em">{{titulo}}</h2><sc-if value="{{texto}}" hint-placeholder-val="{{false}}"><p style="margin: 5px 0 0; font-size: 15px; line-height: 1.4; color: #A9A5B8">{{texto}}</p></sc-if></div><div>{{children}}<sc-for list="{{linhas}}" as="l" hint-placeholder-count="2"><div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid #34303F; font-size: 16px; line-height: 1.35"><span>{{l.texto}}</span><b style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; text-align: center; white-space: nowrap; color: {{l.cor}}">{{l.valor}}</b></div></sc-for><sc-for list="{{casos}}" as="c" hint-placeholder-count="0"><div style="padding: 11px 0; border-top: 1px solid #34303F"><div style="font-size: 16px; line-height: 1.35; font-weight: 600">{{c.titulo}}</div><div style="margin-top: 2px; font-size: 15px; line-height: 1.4; color: #A9A5B8">{{c.texto}}</div></div></sc-for></div></section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"titulo": {"editor": "text", "default": "Quem ganha"}, "texto": {"editor": "text", "default": ""}, "linhas": {"editor": "text", "default": "O que a pessoa fez = +50 | O que não vale = 0"}, "casos": {"editor": "text", "default": ""}, "$preview": {"width": 346, "height": 130}}'>
+class Component extends DCLogic {
+// "linhas": text = points. "casos": title > text. | parts one from the other. "Jogador 1" is always bold and purple.
+renderVals() {
+const p = this.props, solto = p.titulo === undefined;
+const nomes = (t) => !t ? '' : t.split(/(Jogador \d+)/).map((x, i) => i % 2 ? React.createElement('b', { key: i, style: { fontWeight: 600, color: '#B794F6' } }, x) : x);
+const partes = (t) => (t ?? '').split(' | ').filter(Boolean);
+return { children: p.children ?? null, titulo: p.titulo ?? 'Quem ganha', texto: nomes(p.texto),
+linhas: partes(p.linhas ?? (solto ? 'O que a pessoa fez = +50 | O que não vale = 0' : '')).map((l) => { const [texto, valor] = l.split(' = '); return { texto: nomes(texto), valor, cor: valor === '0' ? '#A9A5B8' : valor[0] === '+' ? '#7BDDB0' : '#F4F2FA' }; }),
+casos: partes(p.casos).map((c) => { const [titulo, texto] = c.split(' > '); return { titulo, texto }; }) };
+}
+}
+</script>
+</body>
+</html>

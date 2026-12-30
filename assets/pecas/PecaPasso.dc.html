@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tutorial: um passo das regras</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0A0912}
+a{color:inherit;text-decoration:none}a:hover{opacity:.92}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; color: #F4F2FA; box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: 26px"><sc-if value="{{opcional}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 16px; color: #A9A5B8">Opcional<span style="flex: 1; height: 1px; background: #34303F"></span></div></sc-if><div><div style="display: flex; align-items: center; gap: 15px">{{children}}<sc-if value="{{vazio}}" hint-placeholder-val="{{false}}"><span style="flex: none; box-sizing: border-box; width: 92px; height: 69px; border: 2px dashed #8E8A99; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #A9A5B8; font-size: 15px; font-weight: 600">Figura</span></sc-if><div style="flex: 1; min-width: 0"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em">{{titulo}}</h2><sc-if value="{{tempo}}" hint-placeholder-val="{{false}}"><span style="flex: none; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; color: #A9A5B8; white-space: nowrap">{{tempo}}</span></sc-if></div><p style="margin: 4px 0 0; font-size: 16px; line-height: 1.35">{{texto}}</p></div></div><sc-if value="{{tem}}" hint-placeholder-val="{{true}}"><ul style="margin: 12px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.4; color: #A9A5B8"><sc-for list="{{detalhes}}" as="d" hint-placeholder-count="2"><li style="padding: 9px 0; border-top: 1px solid #34303F">{{d}}</li></sc-for></ul></sc-if></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"titulo": {"editor": "text", "default": "O que se faz"}, "tempo": {"editor": "text", "default": "30 s"}, "texto": {"editor": "text", "default": "A regra, em uma frase."}, "detalhes": {"editor": "text", "default": "Um detalhe. | Outro detalhe."}, "opcional": {"editor": "text", "default": "0"}, "$preview": {"width": 346, "height": 160}}'>
+class Component extends DCLogic {
+// The picture of the game comes inside. In "detalhes", | parts one from the other.
+renderVals() {
+const p = this.props, solto = p.titulo === undefined;
+const detalhes = (p.detalhes ?? (solto ? 'Um detalhe. | Outro detalhe.' : '')).split(' | ').filter(Boolean);
+return { children: p.children ?? null, vazio: !p.children, titulo: p.titulo ?? 'O que se faz', tempo: p.tempo ?? (solto ? '30 s' : ''), texto: p.texto ?? 'A regra, em uma frase.', detalhes, tem: detalhes.length > 0, opcional: p.opcional === '1' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Topo da partida</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/gamenight/tokens.css">
+<link rel="stylesheet" href="ds/gamenight/components/bundle.css">
+<script src="ds/gamenight/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.92}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; color: #F4F2FA; box-sizing: border-box; line-height: normal; width: 374px; max-width: 100%; height: 50px; display: flex; align-items: center; gap: 14px; padding: 0 14px"><div style="flex: 1; min-width: 0; display: flex"><x-import component-from-global-scope="GameNight.MatchTop" icon="{{icone}}" title="{{titulo}}" subtitle="{{subtitulo}}" ends-at="{{fim}}" now="{{agora}}"></x-import></div><span style="flex: none; width: 44px"><dc-import name="PecaDoApp" rotulo="Do app: Sair para o jogador, coroa para o líder" href="{{menu}}" hint-size="44px,44px"></dc-import></span></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"letra": {"editor": "text", "default": ""}, "titulo": {"editor": "text", "default": "Rodada 1 de 2"}, "vez": {"editor": "text", "default": ""}, "subtitulo": {"editor": "text", "default": ""}, "segundos": {"editor": "text", "default": "12"}, "menu": {"editor": "text", "default": "LiderMenu.dc.html"}, "conta": {"editor": "text", "default": ""}, "$preview": {"width": 374, "height": 50}}'>
+class Component extends DCLogic {
+// The clock stands still, unless `conta` says for how many seconds it runs before starting over.
+agora = () => {
+const conta = Number(this.props.conta);
+return conta ? (document.timeline.currentTime || 0) % (conta * 1000) : 0;
+};
+renderVals() {
+const p = this.props;
+return {
+// The real component gives the icon its size and corners; the piece only draws what is inside.
+icone: p.letra ? React.createElement('span', { role: 'img', 'aria-label': `Letra ${p.letra}`, style: { display: 'grid', placeItems: 'center', background: '#FCFBF6', color: '#17151F', fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 30, lineHeight: 1 } }, p.letra) : undefined,
+titulo: p.vez ? { turnOf: p.vez } : p.titulo, subtitulo: p.subtitulo,
+fim: p.segundos === '' ? undefined : Number(p.segundos) * 1000, agora: this.agora, menu: p.menu || 'LiderMenu.dc.html',
+};
+}
+}
+</script>
+</body>
+</html>

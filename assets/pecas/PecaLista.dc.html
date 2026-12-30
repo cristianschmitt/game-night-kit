@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lista de até 12</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/gamenight/tokens.css">
+<link rel="stylesheet" href="ds/gamenight/components/bundle.css">
+<script src="ds/gamenight/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.92}
+</style>
+</helmet>
+<ol aria-label="{{rotulo}}" role="{{papel}}" ref="{{lista}}" style="list-style: none; margin: 0; padding: 0; box-sizing: border-box; {{lugar}}; display: flex; flex-direction: column; gap: {{vao}}; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; isolation: isolate"><sc-if value="{{parada}}" hint-placeholder-val="{{true}}"><sc-for list="{{linhas}}" as="l" hint-placeholder-count="12"><li style="flex: none"><dc-import name="PecaEscolha" tipo="{{tipo}}" palavra="{{l.palavra}}" nota="{{l.nota}}" emoji="{{l.emoji}}" cor="{{l.cor}}" numero="{{l.numero}}" valor="{{l.valor}}" aviso="{{l.aviso}}" minha="{{l.minha}}" marcada="{{l.marcada}}" pega="{{l.pega}}" foco="{{l.foco}}" travada="{{travada}}" altura="{{l.altura}}" apertada="{{apertada}}" fim="{{l.fim}}" maximo="{{maximo}}" toca="{{l.toca}}" muda="{{l.muda}}" foca="{{l.foca}}" tecla="{{l.tecla}}" hint-size="100%,48px"></dc-import></li></sc-for></sc-if><sc-if value="{{ordena}}" hint-placeholder-val="{{false}}"><sc-if value="{{temVaga}}" hint-placeholder-val="{{false}}"><li aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: {{altura}}px; box-sizing: border-box; padding: 0 12px; border: 2px dashed #A47CFF; border-radius: 32px; display: flex; align-items: center; transform: translateY({{vaga}}px)"><span style="width: 26px; text-align: center; font: 700 20px 'Space Grotesk', sans-serif; color: #A47CFF">{{lugarVago}}</span></li></sc-if><sc-for list="{{linhas}}" as="l" hint-placeholder-count="10"><li onPointerDown="{{l.pegar}}" style="position: absolute; left: 0; right: 0; top: 0; border-radius: 32px; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: {{gesto}}; box-shadow: {{l.sombra}}; z-index: {{l.z}}; transform: translateY({{l.y}}px) scale({{l.escala}}); transition: {{l.anima}}"><dc-import name="PecaEscolha" tipo="{{tipo}}" palavra="{{l.palavra}}" nota="{{l.nota}}" emoji="{{l.emoji}}" cor="{{l.cor}}" numero="{{l.numero}}" valor="{{l.valor}}" aviso="{{l.aviso}}" minha="{{l.minha}}" marcada="{{l.marcada}}" pega="{{l.pega}}" foco="{{l.foco}}" travada="{{travada}}" altura="{{l.altura}}" apertada="{{apertada}}" fim="{{l.fim}}" maximo="{{maximo}}" toca="{{l.toca}}" muda="{{l.muda}}" foca="{{l.foca}}" tecla="{{l.tecla}}" corrige="{{l.corrige}}" hint-size="100%,48px"></dc-import></li></sc-for></sc-if></ol>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tipo": {"editor": "enum", "options": ["uma", "varias", "ordenar", "escrever", "ler"], "default": "uma"}, "rotulo": {"editor": "text", "default": "Lista"}, "travada": {"editor": "text", "default": "0"}, "dentro": {"editor": "text", "default": "0"}, "itens": {"editor": null}, "marcadas": {"editor": null}, "valores": {"editor": null}, "toca": {"editor": null}, "escreve": {"editor": null}, "corrige": {"editor": null}, "pega": {"editor": null}, "pegaY": {"editor": null}, "foco": {"editor": null}, "$preview": {"width": 374, "height": 510}}'>
+const GENTE = [['🦊', '#BFA8FF', 'viagem, passeio'], ['🐼', '#F2BF4B', 'férias, biquíni'], ['🦄', '#7BDDB0', 'areia, concha'], ['🐸', '#FF9C8C', 'sol, mar'], ['🐯', '#FFB86B', 'balde, castelo'], ['🐙', '#8FD0FF', 'onda, guarda-sol'], ['🐨', '#A9C4FF', 'calor, sorvete'], ['🐰', '#FFA9D0', 'chinelo, toalha'], ['🐵', '#D9C27A', 'coco, canudo'], ['🐝', '#9BE3E8', 'verão, bronzeado'], ['🐧', '#C7B8F0', 'peixe, caranguejo'], ['🦁', '#F5A98B', 'surfe, prancha']]
+.map(([emoji, cor, nota], i) => ({ id: 'j' + (i + 1), palavra: 'Jogador ' + (i + 1), emoji, cor, nota, minha: i === 2 }));
+
+// The only two sizes, in px. Whoever uses the list does not choose: it is for touching or for reading.
+const TOCAR = { menor: 48, vao: 6 }, LER = { menor: 39, vao: 3 }, FOLGA = { maior: 64, vao: 8 };
+// Everybody at full height, if they fit. If not, lower rows; if that is not enough, a third of the next one shows.
+// "textos" is what each row needs for what is in it, that may take several lines.
+const mede = (espaco, textos, { menor, vao }, apertada) => {
+const n = textos.length, alta = (a, c) => Math.max(a, c && c + Math.max(0, a - menor)), soma = (altura, v) => textos.reduce((t, c) => t + Math.max(altura, c), v * (n - 1));
+if (!apertada && soma(FOLGA.maior, FOLGA.vao) <= espaco) return { altura: FOLGA.maior, vao: FOLGA.vao, rola: false, apertada: false };
+let altura = menor;
+if (soma(menor, vao) <= espaco) { while (altura < FOLGA.maior && soma(altura + 0.125, vao) <= espaco) altura += 0.125; return { altura, vao, rola: false, apertada: true }; }
+const aparece = (a) => { let y = 0; for (const c of textos) { const h = alta(a, c); if (y + h > espaco) return Math.max(0, espaco - y) / h; y += h + vao; } return 1; };
+let perto = 9;
+// Past the full height only when nothing under it shows the third, as with a few very tall rows.
+for (let a = menor; a <= FOLGA.maior + 40 && (a <= FOLGA.maior || perto > 0.06); a += 0.125) { const erro = Math.abs(aparece(a) - 1 / 3); if (erro < perto - 0.005) { perto = erro; altura = a; if (erro < 0.02) break; } }
+return { altura, vao, rola: true, apertada: true, mais: altura - menor };
+};
+class Component extends DCLogic {
+state = { espaco: 510, largura: 374, textos: [], marcadas: ['j2'], ordem: null, pega: this.props.pega ?? null, y: Number(this.props.pegaY ?? 0), foco: this.props.foco ?? null, valores: {} };
+lista = (no) => {
+this.olha?.disconnect(); this.viu?.disconnect();
+this.no = no;
+if (!no) return;
+const olha = () => {
+if (!no.clientHeight) return;
+// Two lines are 37 px. With more, the text needs some air above and below.
+const textos = [...no.querySelectorAll('[data-texto], [data-fim]')].map((t) => (t.offsetHeight > 42 ? t.offsetHeight + 14 : 0)), { espaco, largura, textos: antes } = this.state;
+if (no.clientHeight !== espaco || no.clientWidth !== largura || textos.join() !== antes.join()) this.setState({ espaco: no.clientHeight, largura: no.clientWidth, textos });
+};
+this.olha = new ResizeObserver(olha);
+this.viu = new MutationObserver(olha);
+this.viu.observe(no, { childList: true, subtree: true, characterData: true });
+document.fonts.ready.then(olha);
+this.olha.observe(no);
+};
+componentWillUnmount() { this.olha?.disconnect(); this.viu?.disconnect(); this.solta?.(); }
+itens() { return this.props.itens ?? GENTE.filter((g) => !g.minha); }
+ordem() { return this.state.ordem ?? this.itens().map((i) => i.id); }
+poe(id, lugar) { const n = this.itens().length, ordem = this.ordem().filter((o) => o !== id); ordem.splice(Math.max(0, Math.min(n - 1, lugar)), 0, id); return ordem; }
+pegar(id, e, passo, rola) {
+// When the list scrolls, only the handle picks a row up: the rest of it is for scrolling.
+const arrasta = !rola || !!e.target.closest('[data-alca]'), toque = !!e.target.closest('[data-toque]');
+this.escorregou = false;
+if (!arrasta && !toque) return;
+// From a text that can be corrected, the row is only picked up once the finger slips: until there it is a touch.
+let solto = toque;
+if (!toque) e.preventDefault();
+const no = this.no, caixa = no.getBoundingClientRect(), escala = caixa.height / no.offsetHeight || 1;
+const lugar = (y) => (y - caixa.top) / escala + no.scrollTop, dentro = lugar(e.clientY) - this.ordem().indexOf(id) * passo;
+let dedo = e.clientY;
+const vai = () => { const y = Math.max(-6, Math.min((this.itens().length - 1) * passo + 6, lugar(dedo) - dentro)); this.setState({ pega: id, y, ordem: this.poe(id, Math.round(y / passo)) }); };
+const mover = (m) => { if (solto) { if (Math.hypot(m.clientX - e.clientX, m.clientY - e.clientY) <= 10) return; this.escorregou = true; if (!arrasta) return; solto = false; } dedo = m.clientY; vai(); };
+// Near an end, the list goes on by itself.
+const anda = setInterval(() => { if (solto) return; const la = (dedo - caixa.top) / escala, antes = no.scrollTop; if (la < 36) no.scrollTop -= 6; else if (la > no.clientHeight - 36) no.scrollTop += 6; if (no.scrollTop !== antes) vai(); }, 16);
+this.solta?.();
+this.solta = () => { clearInterval(anda); for (const q of ['pointerup', 'pointercancel']) window.removeEventListener(q, this.solta); window.removeEventListener('pointermove', mover); this.solta = null; this.setState({ pega: null }); };
+window.addEventListener('pointermove', mover); for (const q of ['pointerup', 'pointercancel']) window.addEventListener(q, this.solta);
+if (!solto) vai();
+}
+renderVals() {
+const p = this.props, tipo = p.tipo || 'uma', travada = p.travada === '1', ordena = tipo === 'ordenar';
+const itens = this.itens(), marcadas = p.marcadas ?? this.state.marcadas, { pega, y, foco } = this.state;
+const toca = p.toca ?? ((id) => this.setState({ marcadas: tipo === 'uma' ? [id] : marcadas.includes(id) ? marcadas.filter((m) => m !== id) : [...marcadas, id] }));
+const escreve = p.escreve ?? ((id, v) => this.setState({ valores: { ...this.state.valores, [id]: v } })), valores = p.valores ?? this.state.valores;
+const alto = Math.max(0, ...this.state.textos);
+// All the rows are alike, as tall as the tallest one needs, so that a touch always lands where it is expected.
+const textos = itens.map(() => alto);
+// Once the rows got lower, they stay so until something changes: lower letters may fit where the others do not.
+const chave = JSON.stringify([this.state.espaco, this.state.largura, tipo, travada, itens]);
+if (chave !== this.chave) { this.chave = chave; this.apertada = false; }
+const m = mede(this.state.espaco, textos, tipo === 'ler' || travada ? LER : TOCAR, this.apertada);
+this.apertada = m.apertada;
+const mais = m.mais ?? 0;
+m.altura = Math.max(m.altura, alto && alto + mais);
+const quantos = (i) => Math.max(0, ...(i.fim ?? []).map((f) => f.votos?.length ?? 0)), passo = m.altura + m.vao, ordem = this.ordem(), vaga = ordem.indexOf(pega);
+return {
+lista: this.lista, rotulo: p.rotulo || 'Lista', papel: tipo === 'uma' ? 'radiogroup' : undefined, tipo, travada: travada ? '1' : '0', ordena, parada: !ordena,
+// Inside a screen it takes the room that is left, whatever is above and below.
+lugar: p.dentro === '1' ? 'position: absolute; inset: 0' : 'position: relative; width: 374px; height: 510px',
+altura: m.altura.toFixed(2), apertada: m.apertada ? '1' : '0', maximo: String(Math.max(0, ...itens.map(quantos))), vao: m.vao + 'px', gesto: m.rola ? 'pan-y' : 'none', temVaga: ordena && vaga >= 0, vaga: vaga * passo, lugarVago: vaga + 1,
+linhas: itens.map((i, n) => {
+const lugar = ordena ? ordem.indexOf(i.id) : n, na = pega === i.id;
+return { ...i, altura: m.altura.toFixed(2), minha: i.minha ? '1' : '0', marcada: marcadas.includes(i.id) ? '1' : '0', pega: na ? '1' : '0', foco: foco === i.id && !travada ? '1' : '0', valor: valores[i.id] ?? '',
+numero: ordena || i.numero ? (na ? ' ' : String(lugar + 1)) : undefined, toca: () => toca(i.id), muda: (e) => escreve(i.id, e.target.value), foca: () => this.setState({ foco: i.id }),
+tecla: (e) => { const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (d) { e.preventDefault(); this.setState({ ordem: this.poe(i.id, lugar + d) }); } },
+// The text was touched, not dragged. From the keyboard or a screen reader there is no finger to slip.
+corrige: ordena && !travada && p.corrige ? (e) => { if (e.detail === 0 || !(this.escorregou || this.solta)) p.corrige(i.id); } : undefined,
+pegar: travada ? undefined : (e) => this.pegar(i.id, e, passo, m.rola),
+y: na ? y : lugar * passo, escala: 1, z: na ? 2 : 1, sombra: na ? '0 16px 32px rgba(0,0,0,0.6)' : 'none', anima: na ? 'none' : 'transform .18s ease-out' };
+}),
+};
+}
+}
+</script>
+</body>
+</html>

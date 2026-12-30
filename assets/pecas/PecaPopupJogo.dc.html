@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Popup de uma opção do jogo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0A0912}
+a{color:inherit;text-decoration:none}a:hover{opacity:.92}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; color: #F4F2FA; box-sizing: border-box; position: relative; width: 390px; height: 844px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.8)"><div role="alertdialog" aria-label="{{ titulo }}" style="box-sizing: border-box; width: 346px; padding: 22px; border: 2px dashed #A47CFF; border-radius: 28px; background: #15131E; display: flex; flex-direction: column; gap: 20px"><div style="display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.33; letter-spacing: -0.025em">{{ titulo }}</div><div style="font-size: 16px; line-height: 1.45; color: #CFCBDC">{{ texto }}</div></div><div style="display: flex; flex-direction: column; gap: 10px"><a href="{{ sim }}" style="box-sizing: border-box; height: 48px; border: 2px dashed #A47CFF; border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{ acao }}</a><dc-import name="PecaDoApp" texto="Cancelar" rotulo="Do app: Cancelar" altura="48" href="{{ nao }}" hint-size="298px,48px"></dc-import></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"titulo": {"editor": "text", "default": "Pergunta do jogo?"}, "texto": {"editor": "text", "default": "O que acontece com a partida, nas palavras do jogo."}, "acao": {"editor": "text", "default": "Opção do jogo"}, "sim": {"editor": "text", "default": ""}, "nao": {"editor": "text", "default": ""}, "$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+// The window, the buttons and Cancelar come from the app: purple dashes. The words are of the game.
+renderVals() {
+const p = this.props;
+return { titulo: p.titulo ?? 'Pergunta do jogo?', texto: p.texto ?? 'O que acontece com a partida, nas palavras do jogo.', acao: p.acao ?? 'Opção do jogo', sim: p.sim || undefined, nao: p.nao || undefined };
+}
+}
+</script>
+</body>
+</html>

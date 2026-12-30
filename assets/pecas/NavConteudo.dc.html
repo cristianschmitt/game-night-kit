@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Conteúdo</title>
+<script src="./support.js"></script>
+</head>
+<body style="background: #0A0912; color: #F4F2FA">
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main style="font-family: 'DM Sans', sans-serif; color: #F4F2FA; box-sizing: border-box; position: relative; width: 390px; height: 844px; padding: {{ topo }} 22px 104px; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: {{ vao }}">{{ children }}<sc-if value="{{ vazio }}" hint-placeholder-val="{{ false }}"><div style="flex: 1; display: flex; align-items: center; justify-content: center; border: 2px dashed #6E6A7B; border-radius: 22px; color: #A9A5B8; font-weight: 600; font-size: 16px">Conteúdo da página</div></sc-if></main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"topo": {"editor": "int", "default": 119}, "vao": {"editor": "int", "default": 12}, "$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+renderVals() {
+const c = this.props.children;
+return { children: c ?? null, vazio: this.props.vazio ?? !c, topo: (this.props.topo ?? 119) + 'px', vao: (this.props.vao ?? 12) + 'px' };
+}
+}
+</script>
+</body>
+</html>

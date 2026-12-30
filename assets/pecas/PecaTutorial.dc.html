@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tutorial: moldura das três abas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.92}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; color: #F4F2FA; box-sizing: border-box; width: 390px; height: 844px; background: #0A0912"><dc-import name="PecaMolduraJogo" hint-size="390px,844px"><div style="flex: none; display: flex; align-items: center; gap: 14px; min-height: 48px; margin-bottom: 8px"><dc-import name="PecaLogo" tamanho="48" hint-size="48px,48px"></dc-import><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em">{{jogo}}</h1></div><nav aria-label="Como se joga" style="flex: none; display: flex; gap: 4px; padding: 4px; border-radius: 18px; background: #15131E"><sc-for list="{{abas}}" as="a" hint-placeholder-count="3"><a href="{{a.href}}" aria-current="{{a.atual}}" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 14px; font-size: 16px; font-weight: 600; color: {{a.cor}}; background: {{a.fundo}}">{{a.nome}}</a></sc-for></nav><div style="flex: none; display: flex; flex-direction: column; gap: 26px; padding-top: 4px"><sc-if value="{{abre}}" hint-placeholder-val="{{false}}"><p style="flex: none; margin: 0; font-size: 17px; line-height: 1.4">{{frase}}</p></sc-if>{{children}}<sc-if value="{{resumo}}" hint-placeholder-val="{{false}}"><div style="flex: none"><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em">{{frase}}</p><p style="margin: 8px 0 0; font-size: 17px; line-height: 1.4; color: #A9A5B8">{{texto}}</p></div><div style="flex: none; display: flex; flex-direction: column; gap: 10px"><sc-for list="{{cartoes}}" as="c" hint-placeholder-count="2"><section style="padding: 16px 18px; border-radius: 20px; background: #15131E"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em">{{c.titulo}}</h2><p style="margin: 5px 0 0; font-size: 16px; line-height: 1.4; color: #A9A5B8">{{c.texto}}</p></section></sc-for></div></sc-if><sc-if value="{{pontos}}" hint-placeholder-val="{{false}}"><dc-import name="PecaPontos" titulo="No fim da partida" casos="{{fim}}" hint-size="346px,126px"></dc-import></sc-if></div></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"aba": {"editor": "enum", "options": ["resumo", "regras", "pontos"], "default": "resumo"}, "jogo": {"editor": "text", "default": "Nome do jogo"}, "frase": {"editor": "text", "default": "A ideia do jogo, em uma frase."}, "texto": {"editor": "text", "default": "Uma frase que completa a ideia."}, "cartoes": {"editor": "text", "default": "Um lado > O que se faz. | O outro lado > O que se faz."}, "$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+// The game gives only words, pictures and numbers. In "cartoes", each card is "title > text", and | parts one from the other.
+renderVals() {
+const p = this.props;
+const aba = p.aba ?? 'resumo';
+const tela = (t) => 'ComoSeJoga' + t + '.dc.html';
+return {
+jogo: p.jogo ?? 'Nome do jogo', children: p.children ?? null,
+resumo: aba === 'resumo', pontos: aba === 'pontos', abre: aba === 'pontos' && !!p.frase,
+frase: p.frase ?? 'A ideia do jogo, em uma frase.', texto: p.texto ?? 'Uma frase que completa a ideia.',
+cartoes: (p.cartoes ?? 'Um lado > O que se faz. | O outro lado > O que se faz.').split(' | ').map((c) => { const [titulo, texto] = c.split(' > '); return { titulo, texto }; }),
+abas: [['resumo', 'Resumo', 'Resumo'], ['regras', 'Regras', 'Regras'], ['pontos', 'Pontuação', 'Pontos']].map(([k, nome, t]) => ({ nome, href: tela(t), atual: k === aba ? 'page' : undefined, cor: k === aba ? '#F4F2FA' : '#A9A5B8', fundo: k === aba ? '#403B50' : 'transparent' })),
+fim: 'Vence quem tem mais pontos > O 1º lugar ganha uma moeda de ouro, o 2º, de prata, e o 3º, de bronze. Quem empata ganha a mesma moeda. Quem não pontuou não ganha.',
+};
+}
+}
+</script>
+</body>
+</html>

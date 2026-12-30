@@ -1,0 +1,60 @@
+# As peças prontas
+
+O que o app dá pronto para as telas de um jogo. Como montar a pasta do jogo está em `formato.md`.
+
+## Peças prontas
+
+| Peça                | Para quê                            | Principais valores                                                                                                                                                                                                                                                                                                     |
+| ------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PecaTopo`          | Alto da partida, 374 × 50           | `titulo`, `subtitulo`, `segundos` (sempre; `""` tira o tempo), `letra`, antes do título. `subtitulo` só diz uma parte da rodada. O canto já vem em tracejado roxo                                                                                                                                                      |
+| `PecaPedido`        | O que fazer agora, 374 × 64 ou mais | `titulo`, curto, em azul, e `texto`, uma frase, com até duas linhas cada um. A altura acompanha. Logo abaixo do topo, só quando há os dois                                                                                                                                                                             |
+| `PecaLista`         | Lista de até 12 no celular em pé    | `tipo`, `itens`, `marcadas`, `travada`. Veja Listas, abaixo                                                                                                                                                                                                                                                            |
+| `PecaTelaLista`     | A tela inteira com uma lista        | `jogo`, com tudo. Veja Listas, abaixo                                                                                                                                                                                                                                                                                  |
+| `PecaPlacar`        | Total ao lado da tela de suporte    | `nome`, `emoji`, `cor`, `ganho` (`+20` ou vazio), `total`, `medida` celular, deitado ou tv; `tom` cartao. Durante a rodada, sem `ganho`                                                                                                                                                                                |
+| `PecaTituloSuporte` | Rodada, na tela de suporte          | `titulo`, `subtitulo`, `medida` deitado (202 × 48) ou tv (268 × 76)                                                                                                                                                                                                                                                    |
+| `PecaAvatar`        | Rosto                               | `nome`, `emoji`, `cor`, `tamanho`                                                                                                                                                                                                                                                                                      |
+| `PecaProntos`       | Quem já fez algo                    | `total`, `prontos="1 3"`, `entra`, `um`, `muitos`, `tamanho`. A ordem é Caio, Nina, Leo, Bia, Duda, Rafa, Téo, Lia, Gil, Mel, Ivo, Ana                                                                                                                                                                                 |
+| `PecaLinhaVotos`    | Votação: quem, votos e a conta      | `texto`, `pessoas`, `votos="Caio,Nina"`, `medida` celular, deitado ou tv, `minha="1"`. Em todas as linhas da lista, o mesmo `maximo` (mais votos) e `maior-texto` (palavra mais comprida). Até 12 votos. Leva a linha inteira, com a conta e sem pontos nessa tela. O montador só a leva para o mapa do jogo que a usa |
+| `PecaTeclado`       | Teclado do telefone, 390 × 270      | `tecla` enviar ou seguinte. Fica embaixo, com `position: absolute`                                                                                                                                                                                                                                                     |
+| `PecaLogo`          | Logo do jogo                        | `tamanho`                                                                                                                                                                                                                                                                                                              |
+
+### Listas
+
+Lista de até 12 na partida, no celular em pé, é a do app: o jogo diz o que vai em cada linha e nunca desenha a linha nem escolhe a altura. Ela
+ocupa o espaço que sobra. Se não couber, as linhas encolhem; se ainda não couber, a lista rola, com 1/3 da próxima à vista.
+
+```html
+<div style="flex: 1; min-height: 0; position: relative">
+  <dc-import
+    name="PecaLista"
+    dentro="1"
+    tipo="uma"
+    rotulo="Quem disse"
+    itens="{{itens}}"
+    marcadas="{{marcadas}}"
+    travada="{{travada}}"
+    hint-size="374px,480px"
+  ></dc-import>
+</div>
+```
+
+- `tipo`: `uma` (círculo), `varias` (quadrado), `ordenar` (número e barrinhas), `escrever` (um campo por linha) ou `ler`.
+- `itens`, em `valores`: `{ id, palavra }` e, se quiser, `emoji` e `cor` da pessoa, `nota` (frase embaixo), `numero`, `minha: true` (a linha
+  roxa, que não se escolhe) e `fim`, o que vai à direita: `[{ votos: [{ nome, emoji, cor }] }, { feitos: 8, de: 12 }, { valor: '+3' }, { texto: 'a seguir' }]`.
+  As partes se combinam como o jogo quiser, menos em `escrever`. Em um campo, `aviso` diz em amarelo o que falta corrigir: `'Comece com M'`.
+- `marcadas`: os `id` escolhidos, `[]` se nenhum. `travada="1"`, depois de confirmar: só o escolhido fica aceso. Em `escrever`, `valores` é
+  `{ id: texto }`.
+- Em `ordenar`, a pessoa também pode tocar no texto para corrigir, se a tela passar `corrige`, uma função que recebe o `id`.
+- **A tela é só isso?** `PecaTelaLista` traz o topo, o título com instrução, a lista, quem está pronto e o botão. Ela já tem as margens, então vai
+  em `<div style="position: absolute; inset: 0">`. Em `jogo`: `rodada`, `parte`, `segundos` (sempre; `''` tira o tempo), `titulo`, `texto`, `rotulo`, `tipo`, `limite` (o máximo em `varias`, opcional), `itens`,
+  `botao` e, para depois de confirmar, `enviado`, `marcadas`, `enviou`, `tituloDepois`, `textoDepois`, `total`, `prontos`, `entra`, `um`, `muitos`.
+- **Ficam de fora:** cenas com tempo próprio, como votos que chegam um a um, a votação com `PecaLinhaVotos` e listas que seguem a mais nova.
+
+A linha da própria pessoa, em qualquer lista no celular, é sempre o cartão roxo do app, nunca uma borda ou um desenho do jogo:
+`<x-import component-from-global-scope="GameNight.PersonRow" name="Duda" emoji="🦄" color="{{dois}}" tone="mine"></x-import>`, dentro de uma lista. Na `PecaLista`, é `minha: true`. Números
+e listas chegam por `valores`. Quem acertou é `GameNight.AnswerAvatar`: veja `PecaQuemAcertou`, no exemplo.
+
+As outras (`PecaRankingMuda`, da Pontuação da rodada, `PecaTutorial`, `PecaAjustes`, `PecaMolduraJogo`, `PecaDoApp`, `PecaPopupJogo`) o montador já usa. Peças do app que servem na partida, como a
+contagem 3, 2, 1, estão em `assets/design-system/componentes.md`: use com
+`<x-import component-from-global-scope="GameNight.CountIn" …></x-import>`. O botão roxo, como "Pronto", é `GameNight.Button`.
+Não mude uma peça pronta: ela é igual em todos os jogos, e o conferidor acusa. Se faltar algo, faça uma peça do jogo.

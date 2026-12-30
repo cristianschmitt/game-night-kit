@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ranking que se atualiza</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/gamenight/tokens.css">
+<link rel="stylesheet" href="ds/gamenight/components/bundle.css">
+<script src="ds/gamenight/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.92}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; color: #F4F2FA; box-sizing: border-box; line-height: normal; width: 100%; height: {{altura}}; display: flex"><x-import component-from-global-scope="GameNight.RankingUpdate" rows="{{linhas}}" before="{{antes}}" me="{{eu}}" starts-at="{{comeca}}" now="{{agora}}" still="{{parado}}" stage="{{suporte}}" enters="{{entra}}"></x-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado": {"editor": "enum", "options": ["cinco", "primeira", "doze"], "default": "cinco"}, "medida": {"editor": "enum", "options": ["celular", "suporte"], "default": "celular"}, "ciclo": {"editor": "text", "default": "7900"}, "altura": {"editor": "text", "default": "280px"}, "pessoas": {"editor": null}, "antes": {"editor": null}, "eu": {"editor": null}, "marca": {"editor": null}, "soma": {"editor": "enum", "options": ["sim", "nao"], "default": "sim"}, "entra": {"editor": "text", "default": ""}, "atraso": {"editor": "text", "default": "0"}, "$preview": {"width": 374, "height": 280}}'>
+class Component extends DCLogic {
+// A game may send its own people, as { nome, emoji, cor, ganho, total, marcada }, the names in the order of before (`antes`), whose
+// phone it is (`eu`) and its own sign for who is `marcada`, as { rotulo, area, traco, espessura, largura, altura }.
+// What each one won always gets into the total first, and only then the places change, as in the app. `soma` as "nao" is only for a
+// game that already showed the points adding up in a scene of its own, before this.
+// Such a game may also say who comes in (`entra`, as "others"), how many ms of its scene go before the changes (`atraso`) and what is
+// seen of each one while it adds up (`mostra`, as { score, gain }). It is the `opening` of the page in the app.
+// The real component, that repeats itself every `ciclo` ms: the time of the changes and 3 s with everything still.
+state = { volta: 0, soma: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0 };
+agora = () => document.timeline.currentTime || 0;
+componentDidMount() {
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+this.relogio = setInterval(() => {
+const volta = Math.floor(this.agora() / Number(this.props.ciclo || 7900));
+const t = this.agora() % Number(this.props.ciclo || 7900);
+const soma = this.props.soma === 'nao' ? 1 : t < 900 ? 0 : Math.max(0.001, 1 - (1 - Math.min(1, Math.max(0, (t - 1200) / 1500))) ** 3);
+if (volta !== this.state.volta || soma !== this.state.soma) this.setState({ volta, soma });
+}, 50);
+}
+componentWillUnmount() { clearInterval(this.relogio); }
+// With no people of a game, where its sign would go: dashed, as everything that is up to the game.
+lugar() {
+return window.React.createElement('span', { role: 'img', 'aria-label': 'Ícone: preenchido pelo jogo', style: { flex: 'none', boxSizing: 'border-box', height: '1.45em', padding: '0 0.5em', border: '2px dashed #8E8A99', borderRadius: '0.45em', color: '#A9A5B8', display: 'flex', alignItems: 'center', fontSize: '0.72em', fontWeight: 600, lineHeight: 1 } }, 'Ícone');
+}
+marca(minha) {
+const m = this.props.marca, h = window.React.createElement;
+return h('span', { role: 'img', 'aria-label': m.rotulo, style: { display: 'flex' } }, h('svg', { 'aria-hidden': true, viewBox: m.area, fill: 'none', stroke: 'currentColor', strokeWidth: m.espessura, strokeLinecap: 'round', strokeLinejoin: 'round', style: { flex: 'none', width: m.largura, height: m.altura, color: minha ? '#17151F' : '#A47CFF' } }, h('path', { d: m.traco })));
+}
+renderVals() {
+const p = this.props, estado = p.estado || 'cinco';
+// Number of the player, points of the round and total, in the order of now; and the order of before.
+const casos = {
+cinco: [[[1, 45, 95], [3, 50, 90], [2, 40, 85], [4, 35, 65], [5, 20, 55]], [1, 2, 3, 5, 4]],
+primeira: [[[3, 50, 50], [1, 45, 45], [2, 40, 40], [4, 35, 35], [5, 20, 20]], [1, 2, 3, 4, 5]],
+doze: [[[1,35,145],[2,25,140],[3,10,135],[6,10,135],[7,45,110],[8,45,105],[4,15,100],[5,20,95],[9,20,85],[10,20,85],[11,25,65],[12,20,65]], [3,6,2,1,4,5,7,9,10,8,12,11]],
+};
+const [linhas, antes] = casos[estado] || casos.cinco, rostos = [...'🦊🐼🦄🐸🐯🐙🐨🐰🐵🐝🐧🦁'], suporte = p.medida === 'suporte';
+const eu = suporte ? undefined : p.eu || '3', somar = p.soma !== 'nao', soma = somar ? this.state.soma : 1;
+const todos = p.pessoas
+? p.pessoas.map((x) => ({ id: x.nome, name: x.nome, emoji: x.emoji, color: x.cor, gain: x.ganho, score: x.total, mark: x.marcada && p.marca ? this.marca(x.nome === eu) : undefined, shown: x.mostra }))
+: linhas.map(([n, gain, score]) => ({ id: String(n), name: `Jogador ${n}`, emoji: rostos[n - 1], color: n - 1, gain, score, mark: n === 2 ? this.lugar() : undefined }));
+return {
+altura: p.altura || "280px", suporte, parado: false, eu, entra: p.entra || (somar ? 'none' : undefined), agora: this.agora, antes: p.antes || antes.map(String),
+comeca: this.state.volta * Number(p.ciclo || 7900) + (somar ? 700 : 0) + Number(p.atraso || 0),
+linhas: soma < 1 ? todos.map((x) => ({ ...x, gain: soma ? x.gain : 0, shown: { score: Math.round(x.score - x.gain * (1 - soma)) } })) : todos,
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Linha do placar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0A0912}
+a{color:inherit;text-decoration:none}a:hover{opacity:.92}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; color: #F4F2FA; box-sizing: border-box; width: 100%; display: flex; align-items: center; {{m.caixa}}; background: {{fundo}}; font-weight: 600"><dc-import name="PecaAvatar" nome="{{nome}}" emoji="{{emoji}}" cor="{{cor}}" tamanho="{{m.rosto}}" hint-size="{{m.rosto}}px,{{m.rosto}}px"></dc-import><span style="flex: 1; min-width: 0; display: flex; align-items: center; gap: {{m.vao}}">{{nome}}{{children}}</span><span style="font-size: {{m.ganho}}; color: #7BDDB0">{{ganho}}</span><b style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; {{m.total}}">{{total}}</b></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nome": {"editor": "text", "default": "Jogador 1"}, "emoji": {"editor": "text", "default": "🦊"}, "cor": {"editor": "text", "default": "#BFA8FF"}, "ganho": {"editor": "text", "default": "+42"}, "total": {"editor": "text", "default": "186"}, "medida": {"editor": "enum", "options": ["celular", "deitado", "tv"], "default": "celular"}, "tom": {"editor": "enum", "options": ["minha", "cartao", "nenhum"], "default": "cartao"}, "folga": {"editor": "text", "default": ""}, "$preview": {"width": 374, "height": 48}}'>
+class Component extends DCLogic {
+// The same line on the phone, on a phone lying down and on the TV. What comes inside goes after the name.
+renderVals() {
+const p = this.props;
+const medida = p.medida ?? 'celular';
+const medidas = {
+celular: { caixa: 'gap: 12px; height: 48px; padding: 0 14px 0 8px; border-radius: 24px; font-size: 18px', rosto: 36, vao: '8px', ganho: '18px', total: 'width: 48px; text-align: right' },
+deitado: { caixa: 'gap: 10px; padding: 5px 14px 5px 5px; border-radius: 24px; font-size: 16px', rosto: 34, vao: '6px', ganho: '16px', total: '' },
+tv: { caixa: 'gap: 12px; padding: 8px ' + (p.folga || '14') + 'px 8px 8px; border-radius: 34px; font-size: 21px', rosto: 48, vao: '8px', ganho: '19px', total: 'font-size: 25px' },
+};
+const tom = p.tom ?? (medida === 'celular' ? 'nenhum' : 'cartao');
+return { m: medidas[medida] ?? medidas.celular, nome: p.nome ?? 'Jogador 1', emoji: p.emoji ?? '🦊', cor: p.cor ?? '#BFA8FF', ganho: p.ganho ?? '', total: p.total ?? '186', children: p.children ?? null, fundo: { minha: '#211E2D', cartao: '#15131E' }[tom] ?? 'none' };
+}
+}
+</script>
+</body>
+</html>

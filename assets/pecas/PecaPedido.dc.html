@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Título com instrução</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/gamenight/tokens.css">
+<link rel="stylesheet" href="ds/gamenight/components/bundle.css">
+<script src="ds/gamenight/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+/* Up to two lines for each. In MatchTitle this is `line-clamp-2 text-balance` in place of `whitespace-nowrap`. */
+.pedido h2,.pedido p{white-space:normal;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.pedido h2{padding-bottom:.12em;margin-bottom:-.12em}
+a{color:inherit;text-decoration:none}a:hover{opacity:.92}
+</style>
+</helmet>
+<div class="pedido" style="font-family: 'DM Sans', sans-serif; color: #F4F2FA; box-sizing: border-box; line-height: normal; width: 374px; min-height: 64px; padding: 0 6px; display: flex; flex-direction: column; justify-content: center"><x-import component-from-global-scope="GameNight.MatchTitle" title="{{titulo}}">{{texto}}</x-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"titulo": {"editor": "text", "default": "Vote no impostor"}, "texto": {"editor": "text", "default": "Escolha uma pessoa e confirme"}, "$preview": {"width": 374, "height": 64}}'>
+class Component extends DCLogic {
+renderVals() { return { titulo: this.props.titulo, texto: this.props.texto }; }
+}
+</script>
+</body>
+</html>
