@@ -44,14 +44,14 @@ Duas coisas não entram nessa conta:
 
 | Pessoa | Emoji | Cor       |
 | ------ | ----- | --------- |
-| Duda   | 🦄    | `#7BDDB0` |
-| Bia    | 🦊    | `#BFA8FF` |
-| Caio   | 🐼    | `#F2BF4B` |
-| Leo    | 🐸    | `#FF9C8C` |
-| Nina   | 🐙    | `#8FD0FF` |
+| Duda   | 🦄    | `#239D2C` |
+| Bia    | 🦊    | `#9869D5` |
+| Caio   | 🐼    | `#F7CF49` |
+| Leo    | 🐸    | `#FC0A43` |
+| Nina   | 🐙    | `#1A7CF5` |
 
-Sala com mais de 5, nesta ordem: Rafa 🐯 `#FFB86B`, Téo 🐨 `#A9C4FF`, Lia 🐰 `#FFA9D0`, Gil 🐵 `#D9C27A`, Mel 🐝 `#9BE3E8`,
-Ivo 🐧 `#C7B8F0`, Ana 🦁 `#F5A98B`.
+Sala com mais de 5, nesta ordem: Rafa 🐯 `#FF7E19`, Téo 🐨 `#DBDDE6`, Lia 🐰 `#FA7FBC`, Gil 🐵 `#998162`, Mel 🐝 `#0AEFEE`,
+Ivo 🐧 `#E83BFC`, Ana 🦁 `#B2F91F`.
 
 - Pontos e ranking só aparecem na Pontuação da rodada, nunca durante ela, nem no suporte.
 - Os dados contam a mesma história em todas as telas: a mesma rodada, os mesmos pontos, a mesma resposta. Os totais batem com a tabela

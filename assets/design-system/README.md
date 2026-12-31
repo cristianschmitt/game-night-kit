@@ -36,7 +36,7 @@ Peças de partida sem desenho próprio, todas em `@/design-system`:
 - `destructive`, o vermelho, é o que apaga de vez ou tira alguém da sala, e sempre pergunta antes. Também marca pontos perdidos.
 - Pontos, em todo jogo: `success` para o que se ganha; `foreground` para o que só abate, como "−12" por dica; `destructive` só para o que tira pontos de alguém; zero em `muted-foreground`.
 - `success` é acerto e pronto. Pronto é sempre o check verde, o mesmo do botão Estou pronto, nunca a palavra. Para esperar um grupo, o check vem com a conta: "2 de 5 prontos" (`ReadyPeople`). `warning` é "ainda não", tempo no fim e falta de conexão.
-- `player-1` a `player-12` são as pessoas. Texto em cima delas usa `player-foreground`.
+- `player-1` a `player-12` são as pessoas, 12 cores escolhidas para ficarem distantes umas das outras: mudar uma pede conferir todas. Texto em cima delas usa `player-foreground`.
 - `paper` e as tintas `ink-…` são de desenho. O papel é claro mesmo na tela escura.
 
 ## Letras
