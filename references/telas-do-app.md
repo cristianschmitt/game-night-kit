@@ -322,3 +322,8 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `TelaListaDicasVotos`: Só ler: 12 pessoas, 5 dicas cada e 12 votos
 - `TelaListaDozeVotos`: Só ler: 5 dicas cada e os 12 votos em uma pessoa
 - `QuadroMontaLinha`: Monte a linha: teste qualquer combinação
+- `PecaListaSuporte`: Lista de até 12, no suporte
+- `ListaSuporteTv`: Na TV
+- `ListaSuporteTvDoze`: Na TV, com 12
+- `ListaSuporteDeitado`: No celular deitado
+- `ListaSuporteDeitadoDoze`: No celular deitado, com 12
