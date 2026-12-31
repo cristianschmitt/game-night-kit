@@ -136,7 +136,9 @@ O app está ficando pronto para português e inglês, e **todo jogo novo nasce n
 - **As figuras não têm palavras.** O inglês costuma ter outro tamanho: deixe folga nos botões e nos títulos.
 - **Escreva o inglês como quem fala, não palavra por palavra.** O app já diz: líder é "host", partida é "match", rodada é "round", equipe é "team".
 
-O mapa abre em português, e um botão no alto troca todas as telas.
+O mapa abre em português, e um botão no alto troca todas as telas. **Os exemplos das telas também mudam:** a palavra, o tópico, a pergunta e o que
+alguém escreveu têm o inglês em `ingles.json`, mesmo que `formato.md` diga que ficam em português. É só um exemplo do que um americano veria, não a lista do
+jogo. Ficam em português os nomes de gente, as notas, a proposta e `conteudo.txt`.
 
 ## O tracejado roxo
 
