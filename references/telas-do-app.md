@@ -48,13 +48,14 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `PagSalaJogador`: 3 Sala, jogador
 - `PagSalaSair`: 3 Sair pergunta antes
 - `CelTvEspera`: 3 Em espera: celular
-- `CelTvEsperaZero`: 3.1 No suporte, ninguém com moeda: celular
+- `CelTvEsperaZero`: 3.1 No suporte, ninguém jogou: celular
 - `Sala`: 3 Em espera: tablet ou TV
-- `SalaZero`: 3.1 No suporte, ninguém com moeda: tablet ou TV
+- `SalaZero`: 3.1 No suporte, ninguém jogou: tablet ou TV
 - `PagRanking`: 3.1 Classificação, você em 1º
 - `PagRankingLista`: 3.1 Classificação, você em 5º
 - `PagRankingEmpate`: 3.1 Classificação, com empates
-- `PagRankingZero`: 3.1 Classificação, ninguém com moeda
+- `PagRankingZero`: 3.1 Classificação, jogaram, mas ninguém pontuou
+- `PagRankingVazia`: 3.1 Classificação, ninguém jogou
 - `PagSalaMenu`: 3.2 Menu aberto
 - `PagSalaFechada`: 3.2 Sala fechada
 - `PagSalaFechadaMenu`: 3.2 Menu com a sala fechada
