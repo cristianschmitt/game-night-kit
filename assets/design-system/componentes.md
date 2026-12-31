@@ -297,7 +297,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h("div", 
 A Classificação, o ranking da sala no celular: só uma lista, sem limite, com lugar, pessoa e as três moedas em colunas. Um ouro vale mais que qualquer número de pratas, e uma prata, mais que qualquer número de bronzes. Em TV, use `StageRanking`.
 
 - Quem tem as mesmas moedas divide o lugar (`place`), e o próximo vem logo em seguida.
-- Só entra quem já jogou uma partida na sala. Sem ninguém, `empty` aparece no lugar da lista e das moedas.
+- Só entra quem já jogou uma partida na sala. Sem ninguém, `empty` (título e subtexto) aparece no meio da tela, e nem a lista nem as moedas.
 - Se jogaram, mas ninguém pontuou, `place` é `null`: um traço no lugar da posição.
 - Em roxo, só a linha de quem está com o celular (`me`). À direita do título, as moedas de todos juntos.
 
@@ -312,7 +312,10 @@ A Classificação, o ranking da sala no celular: só uma lista, sem limite, com 
 <script>const people = [{"emoji":"🦊","color":0,"name":"Bia","leader":true},{"emoji":"🐼","color":1,"name":"Caio"},{"emoji":"🦄","color":2,"name":"Duda"}];const coins = (gold, silver, bronze) => ({ gold, silver, bronze });const ranked = [{"id":"Bia","place":1,"name":"Bia","emoji":"🦊","color":0,"coins":{"gold":3,"silver":1,"bronze":2}},{"id":"Caio","place":2,"name":"Caio","emoji":"🐼","color":1,"coins":{"gold":2,"silver":4,"bronze":1}},{"id":"Duda","place":3,"name":"Duda","emoji":"🦄","color":2,"coins":{"gold":1,"silver":6,"bronze":0}},{"id":"Edu","place":4,"name":"Edu","emoji":"🐸","color":3,"coins":{"gold":0,"silver":0,"bronze":0}}];
 ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h("div", { style: { width: 346 } }, h(G.CoinRanking, {
       title: "Classifica\xE7\xE3o",
-      empty: "Nenhuma partida jogada",
+      empty: {
+        title: "Nenhuma partida jogada",
+        detail: "A classifica\xE7\xE3o aparece depois da primeira partida."
+      },
       subtitle: "Turma de sexta",
       coins: coins(6, 11, 3),
       people: ranked,
@@ -1484,7 +1487,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h("div", 
       h(G.StageRanking, {
         key: 2,
         title: "Classifica\xE7\xE3o",
-        empty: "Nenhuma partida jogada",
+        empty: {
+          title: "Nenhuma partida jogada",
+          detail: "A classifica\xE7\xE3o aparece depois da primeira partida."
+        },
         subtitle: "Turma de sexta",
         people: ranked
       })
