@@ -27,7 +27,7 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `PagSalasNenhuma`: 2 Salas, sem nenhuma
 - `PagSalasLimite`: 2 Salas, no limite de 100
 - `PagSalasMenu`: 2.1 O + aberto
-- `PagSalasJanela`: 2.1 Nome da sala
+- `PagSalasJanela`: 2.1 Criar uma sala
 - `PagSalasCodigo`: 2.1 Entrar pelo código
 - `PagEntrar`: 2.1 Entrar: quem ainda não tem nome
 - `PagSalasTirar`: 2.2 Cartão arrastado
@@ -249,6 +249,9 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `PecaSala`: Cartão de uma sala
 - `PecaSalaAlto`: QR code, nome e código
 - `PecaQr`: QR code
+- `PecaBandeira`: Bandeira
+- `PecaToggleIdioma`: Toggle do idioma
+- `QuadroBandeiras`: O idioma: círculo com a bandeira
 
 ### 7 Moedas, Classificação e pódio
 
