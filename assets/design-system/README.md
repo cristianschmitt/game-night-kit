@@ -5,7 +5,7 @@ As telas do Game Night são escuras, com poucas palavras e um caminho claro. For
 Uma peça de partida só entra se for genérica: igual em qualquer jogo, de hoje ou do futuro. O modelo é a contagem 3, 2, 1 (`CountIn`): de um jogo para outro só mudam dados, como tempo, texto e destino, nunca o desenho.
 
 - Fica no jogo o que um jogo novo provavelmente desenharia de outro jeito, ou o que precisaria de variante, de propriedades de estilo ou de condições por jogo, mesmo que hoje dois jogos o tenham parecido. É o caso de cartões de resposta, campos de escrita, disposição da tela, fim da rodada e figuras do tutorial.
-- O topo da partida é um só (`MatchTop`), com um ícone opcional antes do título. O subtítulo dele diz só uma parte da rodada, como "Categoria 1 de 2", nunca um estado, como "Fim da rodada".
+- O topo da partida é um só (`MatchTop`), com um ícone opcional antes do título. O subtítulo dele diz só uma parte da rodada, como "Tema 1 de 2", nunca um estado, como "Fim da rodada".
 - Uma peça daqui não ganha variante para atender um jogo.
 - Antes de criar algo em um jogo, procure aqui.
 
