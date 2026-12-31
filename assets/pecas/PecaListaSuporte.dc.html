@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.92}
 <script type="text/x-dc" data-dc-script data-props='{"medida": {"editor": "enum", "options": ["tv", "deitado"], "default": "tv"}, "rotulo": {"editor": "text", "default": "Lista"}, "itens": {"editor": null}, "espaco": {"editor": "text", "default": ""}, "lado": {"editor": "text", "default": ""}, "maior": {"editor": "text", "default": ""}, "letra": {"editor": "text", "default": ""}, "feito": {"editor": "text", "default": "Pronto"}, "$preview": {"width": 540, "height": 600}}'>
 // The list of up to 12, read from far away: nothing is touched and nothing scrolls. The parts of a row are the
 // ones of PecaEscolha, with the same names: numero, emoji and cor, palavra, and fim with de/feitos, valor or texto.
-const GENTE = [['🦊', '#BFA8FF', 4], ['🐼', '#F2BF4B', 3], ['🦄', '#7BDDB0', 5], ['🐸', '#FF9C8C', 3], ['🐯', '#FFB86B', 2]].map(([emoji, cor, feitos], i) => ({ id: 'j' + (i + 1), palavra: 'Jogador ' + (i + 1), emoji, cor, fim: [{ feitos, de: 6 }] }));
+const GENTE = [['🦊', '#9869D5', 4], ['🐼', '#F7CF49', 3], ['🦄', '#239D2C', 5], ['🐸', '#FC0A43', 3], ['🐯', '#FF7E19', 2]].map(([emoji, cor, feitos], i) => ({ id: 'j' + (i + 1), palavra: 'Jogador ' + (i + 1), emoji, cor, fim: [{ feitos, de: 6 }] }));
 // `certas` in fim, right (full) or wrong (hollow), `null` for one still to be shown and `acende` for the one
 // being shown now; `aceso` with de, one purple dot that moves; `oculta`, a row with only its number; `letra`, the size of the words, in px; and rows that change places slowly.
 class Component extends DCLogic {

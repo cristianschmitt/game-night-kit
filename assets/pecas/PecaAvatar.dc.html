@@ -16,14 +16,14 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.92}
 </helmet>
 {{rosto}}
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"nome": {"editor": "text", "default": "Jogador 1"}, "emoji": {"editor": "text", "default": "🦊"}, "cor": {"editor": "text", "default": "#BFA8FF"}, "tamanho": {"editor": "text", "default": "56"}, "$preview": {"width": 56, "height": 56}}'>
+<script type="text/x-dc" data-dc-script data-props='{"nome": {"editor": "text", "default": "Jogador 1"}, "emoji": {"editor": "text", "default": "🦊"}, "cor": {"editor": "text", "default": "#9869D5"}, "tamanho": {"editor": "text", "default": "56"}, "$preview": {"width": 56, "height": 56}}'>
 class Component extends DCLogic {
 renderVals() {
 const p = this.props, lado = parseFloat(p.tamanho ?? 56) + 'px';
 // Drawn here, and not in the template, because there the emoji would come inside a tspan and lose the middle.
 const letra = { fontSize: '58px', fontFamily: "'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif" };
 const emoji = React.createElement('text', { x: 50, y: 52, textAnchor: 'middle', dominantBaseline: 'central', style: letra }, p.emoji ?? '🦊');
-return { rosto: React.createElement('svg', { role: 'img', 'aria-label': 'Avatar de ' + (p.nome ?? 'Jogador 1'), viewBox: '0 0 100 100', style: { display: 'block', flex: 'none', width: lado, height: lado, borderRadius: '50%', background: p.cor ?? '#BFA8FF' } }, emoji) };
+return { rosto: React.createElement('svg', { role: 'img', 'aria-label': 'Avatar de ' + (p.nome ?? 'Jogador 1'), viewBox: '0 0 100 100', style: { display: 'block', flex: 'none', width: lado, height: lado, borderRadius: '50%', background: p.cor ?? '#9869D5' } }, emoji) };
 }
 }
 </script>

@@ -18,6 +18,8 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `PagEscolherSalaNome`: 1.2 Criar uma sala, sem sair do jogo
 - `PagEscolherSalaCodigo`: 1.2 Usar código, sem sair do jogo
 - `PagEscolherSalaNova`: 1.2 Sala criada: já no Pré-jogo
+- `PagComecar`: 1.3 Primeira abertura: nome antes de tudo
+- `PagComecarConvite`: 1.3 Primeira abertura, por um convite
 
 ### 2 Salas
 
@@ -29,7 +31,6 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `PagSalasMenu`: 2.1 O + aberto
 - `PagSalasJanela`: 2.1 Criar uma sala
 - `PagSalasCodigo`: 2.1 Entrar pelo código
-- `PagEntrar`: 2.1 Entrar: quem ainda não tem nome
 - `PagSalasTirar`: 2.2 Cartão arrastado
 - `PagSalasTirarPergunta`: 2.2 Pergunta antes
 - `PagVerSala`: 2.3 Toque no cartão ou em Entrar
@@ -74,6 +75,7 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `TvVire`: 3.4 Vire o tablet
 - `PagSalaRemover`: 3.5 Pessoa arrastada
 - `PagSalaRemoverPergunta`: 3.5 Pergunta antes
+- `PagSalaSairSemLogin`: 3 Sair, sem login e com moedas
 
 ### 4 Pré-jogo
 
@@ -145,7 +147,7 @@ Nada disto se desenha em um jogo novo: o app já tem.
 ### 7 Perfil
 
 - `PagPerfil`: 7 Perfil, com conta
-- `PagPerfilSemConta`: 7 Perfil, sem conta
+- `PagPerfilSemConta`: 7 Perfil, sem login
 - `PagEditar`: 7.1 Editar perfil
 - `PagEditarPergunta`: 7.1 Voltar sem salvar pergunta antes
 - `PagHistorico`: 7.2 Histórico

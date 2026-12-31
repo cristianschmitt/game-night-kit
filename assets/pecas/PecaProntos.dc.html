@@ -30,7 +30,7 @@ body{margin:0;line-height:normal}
 class Component extends DCLogic {
 renderVals() {
 const p = this.props;
-const exemplo = [['Caio', '🐼', '#F2BF4B'], ['Nina', '🐙', '#8FD0FF'], ['Leo', '🐸', '#FF9C8C'], ['Bia', '🦊', '#BFA8FF'], ['Duda', '🦄', '#7BDDB0'], ['Rafa', '🐯', '#FFB86B'], ['Téo', '🐨', '#A9C4FF'], ['Lia', '🐰', '#FFA9D0'], ['Gil', '🐵', '#D9C27A'], ['Mel', '🐝', '#9BE3E8'], ['Ivo', '🐧', '#C7B8F0'], ['Ana', '🦁', '#F5A98B']];
+const exemplo = [['Caio', '🐼', '#F7CF49'], ['Nina', '🐙', '#1A7CF5'], ['Leo', '🐸', '#FC0A43'], ['Bia', '🦊', '#9869D5'], ['Duda', '🦄', '#239D2C'], ['Rafa', '🐯', '#FF7E19'], ['Téo', '🐨', '#DBDDE6'], ['Lia', '🐰', '#FA7FBC'], ['Gil', '🐵', '#998162'], ['Mel', '🐝', '#0AEFEE'], ['Ivo', '🐧', '#E83BFC'], ['Ana', '🦁', '#B2F91F']];
 // A game may say who shows here, as { nome, emoji, cor }: the numbers below then count in its list, and nobody is ready until it says so.
 const gente = p.gente?.map((g) => [g.nome, g.emoji, g.cor]) ?? exemplo;
 const total = p.gente ? gente.length : Number(p.total ?? 12), lista = (t) => String(t ?? '').split(' ').filter(Boolean).map(Number);
