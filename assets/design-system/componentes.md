@@ -2,7 +2,7 @@
 
 Uma seção por componente: como usar e um exemplo pronto. No exemplo, `G` é `window.GameNight`.
 
-`ActionMenu`, `AlertDialog`, `AnswerAvatar`, `AvatarEditor`, `BlockedButton`, `Button`, `Category`, `ChoiceGroup`, `CodeField`, `Coin`, `CoinCount`, `CoinRanking`, `CountIn`, `Countdown`, `Cover`, `FieldList`, `FieldSheet`, `FloatingReactions`, `GameCard`, `GlassButton`, `HandheldMessage`, `Icons`, `Input`, `LeaderIcon`, `LeaderMenu`, `MatchList`, `MatchListScreen`, `MatchTitle`, `MatchTop`, `NavBar`, `NumberField`, `PauseVeil`, `PersonName`, `PersonPortrait`, `PersonRow`, `PlayerAvatar`, `Podium`, `Points`, `QrCode`, `Question`, `RangeSlider`, `Ranking`, `RankingUpdate`, `ReactionRow`, `ReadyAvatar`, `ReadyPeople`, `SearchField`, `Slider`, `SocialLoginButton`, `StagePodium`, `StageRanking`, `StageTitle`, `StatusBar`, `StillInput`, `SwipeRow`, `SwitchField`, `TabBar`, `TeamLabel`, `TeamPicker`, `TvIcon`, `VoteRow`, `Wordmark`
+`ActionMenu`, `AlertDialog`, `AnswerAvatar`, `AvatarEditor`, `BlockedButton`, `Button`, `Category`, `ChoiceGroup`, `CodeField`, `Coin`, `CoinCount`, `CoinRanking`, `CountIn`, `Countdown`, `Cover`, `FieldList`, `FieldSheet`, `FloatingReactions`, `GameCard`, `GlassButton`, `HandheldMessage`, `Icons`, `Input`, `LeaderIcon`, `LeaderMenu`, `MatchList`, `MatchListScreen`, `MatchListStage`, `MatchTitle`, `MatchTop`, `NavBar`, `NumberField`, `PauseVeil`, `PersonName`, `PersonPortrait`, `PersonRow`, `PlayerAvatar`, `Podium`, `Points`, `QrCode`, `Question`, `RangeSlider`, `RankingUpdate`, `ReactionRow`, `ReadyAvatar`, `ReadyPeople`, `SearchField`, `Slider`, `SocialLoginButton`, `StagePodium`, `StageRanking`, `StageTitle`, `StatusBar`, `StillInput`, `SwipeRow`, `SwitchField`, `TabBar`, `TeamLabel`, `TeamPicker`, `TvIcon`, `VoteRow`, `Wordmark`, `Writing`
 
 ## ActionMenu
 
@@ -821,6 +821,39 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h("div", 
 </html>
 ```
 
+## MatchListStage
+
+A `MatchList` da TV e do celular deitado: até 12 linhas, só para ler. Todos ficam sempre à vista, sem rolar.
+
+- Cada item tem `text` e, se quiser, `number`, `person` e `end`, o que vai no fim: `done` e `of` (pontinhos), `value` ou `text`. São as mesmas partes da `MatchList`, sem `note` nem `votes`, que no suporte são da `VoteRow`.
+- As linhas dividem a altura e são todas iguais. No celular deitado, com mais de 6, ficam em duas colunas.
+- Só no suporte: `words`, tudo o que a pessoa escreveu, com a letra de todos menor até caber; `writing`, de quem está escrevendo; `offline`, de quem perdeu a conexão. `ready` põe o sinal verde na foto, e `next` marca quem vem a seguir.
+- `beside` são duas colunas lado a lado, para uma lista que cresce: ninguém muda de lugar quando entra mais um.
+- Quando divide a tela com outra coisa, `tv` e `flat` dizem a altura que ela tem (`space`) e a da linha mais alta (`row`).
+- Ninguém é roxo: a tela é de todos.
+- A medida é da tela inteira, e a largura é a do espaço que recebe.
+
+```html
+<!-- @dsCard group="Partida" height=560 -->
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>body{min-height:0;margin:0;padding:20px;background:var(--background)}</style>
+<div id="root"></div>
+<script>const people = [{"emoji":"🦊","color":0,"name":"Bia","leader":true},{"emoji":"🐼","color":1,"name":"Caio"},{"emoji":"🦄","color":2,"name":"Duda"}];const group = [{"id":"1","name":"Jogador 1","emoji":"🦊","color":0,"connected":true},{"id":"2","name":"Jogador 2","emoji":"🐼","color":1,"connected":true},{"id":"3","name":"Jogador 3","emoji":"🦄","color":2,"connected":true},{"id":"4","name":"Jogador 4","emoji":"🐸","color":3,"connected":true},{"id":"5","name":"Jogador 5","emoji":"🐯","color":4,"connected":true},{"id":"6","name":"Jogador 6","emoji":"🐙","color":5,"connected":true},{"id":"7","name":"Jogador 7","emoji":"🐨","color":6,"connected":true},{"id":"8","name":"Jogador 8","emoji":"🐰","color":7,"connected":true},{"id":"9","name":"Jogador 9","emoji":"🐵","color":8,"connected":true},{"id":"10","name":"Jogador 10","emoji":"🐝","color":9,"connected":true},{"id":"11","name":"Jogador 11","emoji":"🐧","color":10,"connected":true},{"id":"12","name":"Jogador 12","emoji":"🦁","color":11,"connected":true}];
+ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h(G.MatchListStage, {
+      label: "Pessoas",
+      items: group.slice(0, 5).map((person, index) => ({
+        id: person.id,
+        text: person.name,
+        person,
+        end: [{ done: [4, 3, 5, 3, 2][index], of: 6 }]
+      }))
+    }))(React.createElement, window.GameNight, React));</script>
+</html>
+```
+
 ## MatchTitle
 
 O título da tela, em azul, com a instrução embaixo: o que fazer agora. Fica logo abaixo do topo da partida, sempre no mesmo lugar.
@@ -1188,31 +1221,6 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G, React) => {
         return h("div", { style: { width: 346 } }, h(G.RangeSlider, { label: "Tempo", min: 1, max: 30, value, onChange }));
       });
     })(React.createElement, window.GameNight, React));</script>
-</html>
-```
-
-## Ranking
-
-Pontos durante uma partida, em qualquer jogo. O total em branco já vem somado, e o ganho da vez aparece em verde ao lado. Pontos perdidos aparecem em vermelho. `mark` põe um ícone pequeno depois do nome.
-
-```html
-<!-- @dsCard group="Partida" height=190 -->
-<!doctype html>
-<html lang="pt-BR" class="dark">
-<meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-<style>body{min-height:0;margin:0;padding:20px;background:var(--background)}</style>
-<div id="root"></div>
-<script>const people = [{"emoji":"🦊","color":0,"name":"Bia","leader":true},{"emoji":"🐼","color":1,"name":"Caio"},{"emoji":"🦄","color":2,"name":"Duda"}];
-ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h("div", { style: { width: 346 } }, h(G.Ranking, {
-      rows: people.map(({ leader: _, ...person }, index) => ({
-        ...person,
-        id: person.name,
-        score: [26, 21, 18][index],
-        gain: [6, 5, 0][index],
-        highlight: index === 0
-      }))
-    })))(React.createElement, window.GameNight, React));</script>
 </html>
 ```
 
@@ -1688,5 +1696,22 @@ O nome GameNight, em uma palavra só, com Night em roxo. Fica em cima à esquerd
 <div id="root"></div>
 <script>const people = [{"emoji":"🦊","color":0,"name":"Bia","leader":true},{"emoji":"🐼","color":1,"name":"Caio"},{"emoji":"🦄","color":2,"name":"Duda"}];
 ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h(G.Wordmark))(React.createElement, window.GameNight, React));</script>
+</html>
+```
+
+## Writing
+
+Alguém está escrevendo agora, com o tempo correndo. Acompanha o tamanho do texto em volta. Na `MatchListStage`, já vem com `writing`.
+
+```html
+<!-- @dsCard group="Partida" height=60 -->
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>body{min-height:0;margin:0;padding:20px;background:var(--background)}</style>
+<div id="root"></div>
+<script>const people = [{"emoji":"🦊","color":0,"name":"Bia","leader":true},{"emoji":"🐼","color":1,"name":"Caio"},{"emoji":"🦄","color":2,"name":"Duda"}];
+ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h(G.Writing, null))(React.createElement, window.GameNight, React));</script>
 </html>
 ```

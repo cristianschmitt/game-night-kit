@@ -53,7 +53,7 @@ Duas coisas não entram nessa conta:
 Sala com mais de 5, nesta ordem: Rafa 🐯 `#FFB86B`, Téo 🐨 `#A9C4FF`, Lia 🐰 `#FFA9D0`, Gil 🐵 `#D9C27A`, Mel 🐝 `#9BE3E8`,
 Ivo 🐧 `#C7B8F0`, Ana 🦁 `#F5A98B`.
 
-- Durante a rodada, o placar mostra os totais de antes dela. O que cada um ganhou só aparece na Pontuação da rodada.
+- Pontos e ranking só aparecem na Pontuação da rodada, nunca durante ela, nem no suporte.
 - Os dados contam a mesma história em todas as telas: a mesma rodada, os mesmos pontos, a mesma resposta. Os totais batem com a tabela
   de pontos do jogo, e o suporte mostra o mesmo momento do celular.
 
@@ -61,10 +61,10 @@ Ivo 🐧 `#C7B8F0`, Ana 🦁 `#F5A98B`.
 
 - **Celular:** `PecaTopo` em cima, com a rodada, o tempo e o canto do app; o conteúdo, 8 px das bordas; o que se toca, mais perto do
   polegar. Se há teclado, tudo o que importa cabe acima dele.
-- **Suporte, celular deitado:** duas colunas, 202 px para rodada e placar, e o resto. Tempo e Sair no canto direito.
-- **Suporte, TV:** três colunas, 268, livre e 268. O centro é o que o grupo olha junto. Só o tempo à direita, bem grande.
-- **Sala cheia:** desenhe com o máximo de pessoas, como outro `estado`, toda tela que lista pessoas ou respostas. No celular deitado
-  cabem cerca de 6 linhas de placar: com mais, use duas colunas, ou tire o placar dessa fase e mostre depois.
+- **Suporte, celular deitado:** rodada no canto esquerdo, tempo e Sair no direito, e o resto da tela para o que está acontecendo. Sem placar.
+- **Suporte, TV:** rodada no canto esquerdo, só o tempo no direito, bem grande, e o resto da tela para o que o grupo olha junto. Sem placar.
+- **Sala cheia:** desenhe com o máximo de pessoas, como outro `estado`, toda tela que lista pessoas ou respostas. Uma lista de
+  pessoas no suporte é a `PecaListaSuporte`, em que as 12 sempre cabem.
 - **Lista que não cabe:** nunca corte rente. 1/3 da próxima linha aparece, para mostrar que há mais. No celular em pé, `PecaLista` já faz isso.
   Todas as linhas da mesma lista têm a mesma altura, a da maior, e votos, pontinhos e valores ficam à direita, nunca embaixo do nome.
 - **Texto que alguém escreve:** teste com o mais longo permitido. Limite as letras na regra; se ainda não couber, diminua a letra pelo
