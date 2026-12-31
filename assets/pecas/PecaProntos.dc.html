@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Peça: quem está pronto</title>
 <script src="./support.js"></script>
+<script src="ds/gamenight/components/idioma.js"></script>
 <link rel="stylesheet" href="ds/gamenight/tokens.css">
 <link rel="stylesheet" href="ds/gamenight/components/bundle.css">
 <script src="ds/gamenight/components/bundle.js"></script>
@@ -25,14 +26,16 @@ body{margin:0;line-height:normal}
 <ul aria-label="{{ rotulo }}" style="list-style: none; margin: 0; padding: 0; display: {{ exibe }}; grid-template-columns: {{ colunas }}; justify-content: {{ lado }}; gap: {{ m.vao }}; isolation: isolate"><sc-for list="{{ pessoas }}" as="p" hint-placeholder-count="5"><li style="{{ p.caixa }}"><span class="prontos-anima" style="flex: none; position: relative; display: block; width: {{ m.avatar }}; height: {{ m.avatar }}; animation: {{ p.baque }}"><span style="display: block; box-sizing: border-box; width: 100%; height: 100%; padding: {{ m.aro }}; border-radius: 50%; background: #0A0912; box-shadow: {{ p.anel }}"><span role="img" aria-label="{{ p.nome }}, {{ p.diz }}" style="display: block; width: 100%; height: 100%; opacity: {{ p.some }}; filter: {{ p.filtro }}; animation: {{ p.colore }}"><svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 100%; height: 100%; border-radius: 50%; background: {{ p.cor }}"><text x="50" y="52" text-anchor="middle" dominant-baseline="central" style="font-size: 58px; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif">{{ p.emoji }}</text></svg></span></span><sc-if value="{{ p.pronto }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; right: -5%; bottom: -5%; box-sizing: border-box; width: 45%; height: 45%; border-radius: 50%; border: {{ m.aro }} solid #0A0912; background: #7BDDB0; color: #0A0912; display: flex; align-items: center; justify-content: center; animation: {{ p.cai }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; width: 78%; height: 78%"><path d="M5 12.5 L10 17.5 L19 7"></path></svg></span></sc-if></span><sc-if value="{{ m.nomes }}" hint-placeholder-val="{{ false }}"><span style="max-width: 100%; overflow: hidden; white-space: nowrap; font-size: {{ m.nome }}; font-weight: 600; color: {{ p.corNome }}">{{ p.nome }}</span></sc-if></li></sc-for></ul>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"tamanho": {"editor": "enum", "options": ["celular", "deitado", "tv"], "default": "celular"}, "total": {"editor": "text", "default": "12"}, "prontos": {"editor": "text", "default": "1 2 3 4 5 6 7"}, "ausentes": {"editor": "text", "default": ""}, "entra": {"editor": "text", "default": "7"}, "um": {"editor": "text", "default": "pronto"}, "muitos": {"editor": "text", "default": "prontos"}, "lado": {"editor": "enum", "options": ["centro", "esquerda"], "default": "centro"}, "$preview": {"width": 374, "height": 72}}'>
+<script type="text/x-dc" data-dc-script data-props='{"tamanho": {"editor": "enum", "options": ["celular", "deitado", "tv"], "default": "celular"}, "total": {"editor": "text", "default": "12"}, "prontos": {"editor": "text", "default": "1 2 3 4 5 6 7"}, "ausentes": {"editor": "text", "default": ""}, "entra": {"editor": "text", "default": "7"}, "um": {"editor": "text", "default": "pronto"}, "muitos": {"editor": "text", "default": "prontos"}, "gente": {"editor": null}, "lado": {"editor": "enum", "options": ["centro", "esquerda"], "default": "centro"}, "$preview": {"width": 374, "height": 72}}'>
 class Component extends DCLogic {
 renderVals() {
 const p = this.props;
-const gente = [['Caio', '🐼', '#F2BF4B'], ['Nina', '🐙', '#8FD0FF'], ['Leo', '🐸', '#FF9C8C'], ['Bia', '🦊', '#BFA8FF'], ['Duda', '🦄', '#7BDDB0'], ['Rafa', '🐯', '#FFB86B'], ['Téo', '🐨', '#A9C4FF'], ['Lia', '🐰', '#FFA9D0'], ['Gil', '🐵', '#D9C27A'], ['Mel', '🐝', '#9BE3E8'], ['Ivo', '🐧', '#C7B8F0'], ['Ana', '🦁', '#F5A98B']];
-const total = Number(p.total ?? 12), lista = (t) => String(t ?? '').split(' ').filter(Boolean).map(Number);
+const exemplo = [['Caio', '🐼', '#F2BF4B'], ['Nina', '🐙', '#8FD0FF'], ['Leo', '🐸', '#FF9C8C'], ['Bia', '🦊', '#BFA8FF'], ['Duda', '🦄', '#7BDDB0'], ['Rafa', '🐯', '#FFB86B'], ['Téo', '🐨', '#A9C4FF'], ['Lia', '🐰', '#FFA9D0'], ['Gil', '🐵', '#D9C27A'], ['Mel', '🐝', '#9BE3E8'], ['Ivo', '🐧', '#C7B8F0'], ['Ana', '🦁', '#F5A98B']];
+// A game may say who shows here, as { nome, emoji, cor }: the numbers below then count in its list, and nobody is ready until it says so.
+const gente = p.gente?.map((g) => [g.nome, g.emoji, g.cor]) ?? exemplo;
+const total = p.gente ? gente.length : Number(p.total ?? 12), lista = (t) => String(t ?? '').split(' ').filter(Boolean).map(Number);
 // Numbers of the people, from 1: "1 3" is Caio and Leo.
-const prontos = lista(p.prontos ?? '1 2 3 4 5 6 7'), fora = lista(p.ausentes), entra = Number(p.entra ?? 7);
+const prontos = lista(p.prontos ?? (p.gente ? '' : '1 2 3 4 5 6 7')), fora = lista(p.ausentes), entra = Number(p.entra ?? (p.gente ? 0 : 7));
 const muitos = total > 6;
 const medidas = {
 celular: { letra: '16px', avatar: '40px', aro: '2px', espaco: '10px', vao: '0', nomes: false },
