@@ -18,8 +18,6 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `PagEscolherSalaNome`: 1.2 Criar uma sala, sem sair do jogo
 - `PagEscolherSalaCodigo`: 1.2 Usar código, sem sair do jogo
 - `PagEscolherSalaNova`: 1.2 Sala criada: já no Pré-jogo
-- `PagComecar`: 1.3 Primeira abertura: nome antes de tudo
-- `PagComecarConvite`: 1.3 Primeira abertura, por um convite
 
 ### 2 Salas
 
@@ -31,6 +29,7 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `PagSalasMenu`: 2.1 O + aberto
 - `PagSalasJanela`: 2.1 Criar uma sala
 - `PagSalasCodigo`: 2.1 Entrar pelo código
+- `PagEntrar`: 2.1 Entrar: quem ainda não tem nome
 - `PagSalasTirar`: 2.2 Cartão arrastado
 - `PagSalasTirarPergunta`: 2.2 Pergunta antes
 - `PagVerSala`: 2.3 Toque no cartão ou em Entrar
