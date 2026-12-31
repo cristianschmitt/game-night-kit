@@ -2,7 +2,7 @@
 
 Uma seção por componente: como usar e um exemplo pronto. No exemplo, `G` é `window.GameNight`.
 
-`ActionMenu`, `AlertDialog`, `AnswerAvatar`, `AvatarEditor`, `BlockedButton`, `Button`, `Category`, `ChoiceGroup`, `CodeField`, `Coin`, `CoinCount`, `CoinRanking`, `CountIn`, `Countdown`, `Cover`, `FieldList`, `FieldSheet`, `FloatingReactions`, `GameCard`, `GlassButton`, `HandheldMessage`, `Icons`, `Input`, `LeaderIcon`, `LeaderMenu`, `MatchList`, `MatchListScreen`, `MatchListStage`, `MatchTitle`, `MatchTop`, `NavBar`, `NumberField`, `PauseVeil`, `PersonName`, `PersonPortrait`, `PersonRow`, `PlayerAvatar`, `Podium`, `Points`, `QrCode`, `Question`, `RangeSlider`, `RankingUpdate`, `ReactionRow`, `ReadyAvatar`, `ReadyPeople`, `SearchField`, `Slider`, `SocialLoginButton`, `StagePodium`, `StageRanking`, `StageTitle`, `StatusBar`, `StillInput`, `SwipeRow`, `SwitchField`, `TabBar`, `TeamLabel`, `TeamPicker`, `TvIcon`, `VoteRow`, `Wordmark`, `Writing`
+`ActionMenu`, `AlertDialog`, `AnswerAvatar`, `AvatarEditor`, `BlockedButton`, `Button`, `Category`, `ChoiceGroup`, `CodeField`, `Coin`, `CoinCount`, `CoinRanking`, `CountIn`, `Countdown`, `Cover`, `FieldList`, `FieldSheet`, `FloatingReactions`, `GameCard`, `GlassButton`, `HandheldMessage`, `Icons`, `Input`, `LanguageFlag`, `LanguageToggle`, `LeaderIcon`, `LeaderMenu`, `MatchList`, `MatchListScreen`, `MatchListStage`, `MatchTitle`, `MatchTop`, `NavBar`, `NumberField`, `PauseVeil`, `PersonName`, `PersonPortrait`, `PersonRow`, `PlayerAvatar`, `Podium`, `Points`, `QrCode`, `Question`, `RangeSlider`, `RankingUpdate`, `ReactionRow`, `ReadyAvatar`, `ReadyPeople`, `SearchField`, `Slider`, `SocialLoginButton`, `StagePodium`, `StageRanking`, `StageTitle`, `StatusBar`, `StillInput`, `SwipeRow`, `SwitchField`, `TabBar`, `TeamLabel`, `TeamPicker`, `TvIcon`, `VoteRow`, `Wordmark`, `Writing`
 
 ## ActionMenu
 
@@ -695,6 +695,48 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h("div", 
       defaultValue: "Caio",
       className: "h-12 rounded-full px-5 text-lg md:text-lg"
     })))(React.createElement, window.GameNight, React));</script>
+</html>
+```
+
+## LanguageFlag
+
+Um idioma, sempre como a bandeira em um círculo. O tamanho vem de `className`; ao lado do nome do idioma, `label` vazio.
+
+```html
+<!-- @dsCard group="Identidade" height=60 -->
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>body{min-height:0;margin:0;padding:20px;background:var(--background)}</style>
+<div id="root"></div>
+<script>const people = [{"emoji":"🦊","color":0,"name":"Bia","leader":true},{"emoji":"🐼","color":1,"name":"Caio"},{"emoji":"🦄","color":2,"name":"Duda"}];
+ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h("div", { style: { display: "flex", gap: 12 } }, [
+      h(G.LanguageFlag, { key: "pt", language: "pt" }),
+      h(G.LanguageFlag, { key: "en", language: "en" })
+    ]))(React.createElement, window.GameNight, React));</script>
+</html>
+```
+
+## LanguageToggle
+
+A escolha entre os dois idiomas. A peça cinza desliza até o escolhido; o roxo fica para o botão da tela. Só ao criar uma sala, porque o idioma dela não muda depois.
+
+```html
+<!-- @dsCard group="Campos" height=120 -->
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>body{min-height:0;margin:0;padding:20px;background:var(--background)}</style>
+<div id="root"></div>
+<script>const people = [{"emoji":"🦊","color":0,"name":"Bia","leader":true},{"emoji":"🐼","color":1,"name":"Caio"},{"emoji":"🦄","color":2,"name":"Duda"}];
+ReactDOM.createRoot(document.getElementById("root")).render(((h, G, React) => {
+      return h(() => {
+        const [value, onChange] = React.useState("pt");
+        return h("div", { style: { width: 298 } }, h(G.LanguageToggle, { label: "Idioma das palavras", value, onChange }));
+      });
+    })(React.createElement, window.GameNight, React));</script>
 </html>
 ```
 
