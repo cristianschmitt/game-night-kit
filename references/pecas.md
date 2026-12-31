@@ -41,8 +41,9 @@ ocupa o espaço que sobra. Se não couber, as linhas encolhem; se ainda não cou
 
 - `tipo`: `uma` (círculo), `varias` (quadrado), `ordenar` (número e barrinhas), `escrever` (um campo por linha) ou `ler`.
 - `itens`, em `valores`: `{ id, palavra }` e, se quiser, `emoji` e `cor` da pessoa, `nota` (frase embaixo), `numero`, `minha: true` (a linha
-  roxa, que não se escolhe) e `fim`, o que vai à direita: `[{ votos: [{ nome, emoji, cor }] }, { feitos: 8, de: 12 }, { valor: '+3' }, { texto: 'a seguir' }]`.
+  roxa, que não se escolhe) e `fim`, o que vai à direita: `[{ votos: [{ nome, emoji, cor }] }, { feitos: 8, de: 12 }, { certas: [true, false, true] }, { valor: '+3' }, { texto: 'a seguir' }]`.
   As partes se combinam como o jogo quiser, menos em `escrever`. Em um campo, `aviso` diz em amarelo o que falta corrigir: `'Comece com M'`.
+- `certas`, em `fim`: as bolinhas de certo e errado, uma por lugar, na ordem, até 12. Certa é verde e cheia, errada é vermelha e vazada. Só no celular.
 - `marcadas`: os `id` escolhidos, `[]` se nenhum. `travada="1"`, depois de confirmar: só o escolhido fica aceso. Em `escrever`, `valores` é
   `{ id: texto }`.
 - **Ordenar e corrigir:** com `corrige`, uma função que recebe o `id`, tocar no texto de uma linha avisa o jogo, que abre a escrita nela. Até 10 px
