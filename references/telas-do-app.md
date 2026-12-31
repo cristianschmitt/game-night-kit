@@ -170,6 +170,7 @@ Nada disto se desenha em um jogo novo: o app já tem.
 ### Outros quadros
 
 - `PagPrototipo`: Protótipo: toque e navegue
+- `IdiomaMapa`: Idioma do mapa inteiro
 
 ## Componentes
 
@@ -335,3 +336,7 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `ListaSuporteDeitado`: No celular deitado
 - `ListaSuporteDeitadoDoze`: No celular deitado, com 12
 - `TelaListaCertas`: Só ler: certas e erradas
+
+### Outros quadros
+
+- `IdiomaMapaPecas`: Idioma do mapa inteiro
