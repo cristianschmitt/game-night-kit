@@ -48,10 +48,13 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `PagSalaJogador`: 3 Sala, jogador
 - `PagSalaSair`: 3 Sair pergunta antes
 - `CelTvEspera`: 3 Em espera: celular
+- `CelTvEsperaZero`: 3.1 No suporte, ninguém com moeda: celular
 - `Sala`: 3 Em espera: tablet ou TV
-- `PagRanking`: 3.1 Ranking, você em 1º
-- `PagRankingLista`: 3.1 Ranking, você em 5º
-- `PagRankingEmpate`: 3.1 Ranking, com empates
+- `SalaZero`: 3.1 No suporte, ninguém com moeda: tablet ou TV
+- `PagRanking`: 3.1 Classificação, você em 1º
+- `PagRankingLista`: 3.1 Classificação, você em 5º
+- `PagRankingEmpate`: 3.1 Classificação, com empates
+- `PagRankingZero`: 3.1 Classificação, ninguém com moeda
 - `PagSalaMenu`: 3.2 Menu aberto
 - `PagSalaFechada`: 3.2 Sala fechada
 - `PagSalaFechadaMenu`: 3.2 Menu com a sala fechada
@@ -246,12 +249,12 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `PecaSalaAlto`: QR code, nome e código
 - `PecaQr`: QR code
 
-### 7 Moedas, Ranking e pódio
+### 7 Moedas, Classificação e pódio
 
 - `PecaMoeda`: Moeda
 - `PecaMoedas`: As moedas de alguém
 - `QuadroMoedas`: As três moedas
-- `PecaRanking`: Ranking da sala
+- `PecaRanking`: Classificação da sala
 - `PecaPodio`: Pódio do Resultado
 - `PecaPartida`: Linha de uma partida
 - `PecaResultadoTv`: Resultado no suporte
