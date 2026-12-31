@@ -121,6 +121,23 @@ pessoas em cada uma.
 - Não crie "Equipes", "Jogar em equipes" ou parecido nos Ajustes: seria a mesma escolha em dois lugares.
 - Quem entra no meio vai para a menor equipe.
 
+## Os dois idiomas
+
+O app está ficando pronto para português e inglês, e **todo jogo novo nasce nos dois**.
+
+- **Segue o celular de cada pessoa:** o nome, a capa, o tutorial, os Ajustes e as telas da partida. Na mesma sala pode haver celulares nos dois
+  idiomas, então nenhuma regra depende de todos lerem a mesma frase.
+- **Segue a sala:** o conteúdo. Cada sala tem um idioma, escolhido ao criar, e recebe palavras, tópicos e temas só dele. O inglês é uma
+  lista própria, não uma tradução: o que uma criança brasileira conhece, uma americana pode não conhecer. A proposta não a escreve.
+- **O jogo depende da língua?** Letras, rimas, sílabas, artigos, ordem alfabética: diga na proposta o que muda em inglês. Se só funciona em um
+  idioma, isso é uma decisão da pessoa.
+- **O nome em inglês** é outro nome, não uma tradução: curto, até cerca de 12 letras, e sem um jogo conhecido com ele. Vai nas decisões da proposta, com uma ou
+  duas opções, porque quem decide é a pessoa. Pode ser o mesmo nos dois.
+- **As figuras não têm palavras.** O inglês costuma ter outro tamanho: deixe folga nos botões e nos títulos.
+- **Escreva o inglês como quem fala, não palavra por palavra.** O app já diz: líder é "host", partida é "match", rodada é "round", equipe é "team".
+
+O mapa abre em português, e um botão no alto troca todas as telas.
+
 ## O tracejado roxo
 
 A navegação é do app e fica por cima das telas. O jogo não a desenha, só marca o lugar com um tracejado roxo: o canto da partida, o
@@ -136,6 +153,7 @@ jogo, mesmo num botão tracejado, como o nome da ação no popup. Não ponha out
 | Parte       | O que é                                                                                                         |
 | ----------- | --------------------------------------------------------------------------------------------------------------- |
 | Nome        | Até cerca de 12 letras, que caiba na capa. Confira se já existe um jogo conhecido com ele.                      |
+| Inglês      | O nome e tudo o que as pessoas leem no jogo, também em inglês. Veja Os dois idiomas.                            |
 | Capa e logo | Um desenho simples em SVG, traço grosso, cor de fundo viva, com um efeito de entrada que conta a ideia do jogo. |
 | Pessoas     | Mínimo e máximo, `5-8`. Uma sala tem até 12.                                                                    |
 | Tempo       | De uma partida com o padrão dos ajustes, `10-20 min`. Some as fases: não chute.                                 |
