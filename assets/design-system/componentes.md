@@ -294,9 +294,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h("div", 
 
 ## CoinRanking
 
-O ranking da sala no celular: só uma lista, sem limite, com lugar, pessoa e as três moedas em colunas. Um ouro vale mais que qualquer número de pratas, e uma prata, mais que qualquer número de bronzes. Em TV, use `StageRanking`.
+A Classificação, o ranking da sala no celular: só uma lista, sem limite, com lugar, pessoa e as três moedas em colunas. Um ouro vale mais que qualquer número de pratas, e uma prata, mais que qualquer número de bronzes. Em TV, use `StageRanking`.
 
 - Quem tem as mesmas moedas divide o lugar (`place`), e o próximo vem logo em seguida.
+- Enquanto ninguém tem moeda, todos aparecem com `place` igual a `null`: um traço no lugar da posição.
 - Em roxo, só a linha de quem está com o celular (`me`). À direita do título, as moedas de todos juntos.
 
 ```html
@@ -309,7 +310,7 @@ O ranking da sala no celular: só uma lista, sem limite, com lugar, pessoa e as 
 <div id="root"></div>
 <script>const people = [{"emoji":"🦊","color":0,"name":"Bia","leader":true},{"emoji":"🐼","color":1,"name":"Caio"},{"emoji":"🦄","color":2,"name":"Duda"}];const coins = (gold, silver, bronze) => ({ gold, silver, bronze });const ranked = [{"id":"Bia","place":1,"name":"Bia","emoji":"🦊","color":0,"coins":{"gold":3,"silver":1,"bronze":2}},{"id":"Caio","place":2,"name":"Caio","emoji":"🐼","color":1,"coins":{"gold":2,"silver":4,"bronze":1}},{"id":"Duda","place":3,"name":"Duda","emoji":"🦄","color":2,"coins":{"gold":1,"silver":6,"bronze":0}},{"id":"Edu","place":4,"name":"Edu","emoji":"🐸","color":3,"coins":{"gold":0,"silver":0,"bronze":0}}];
 ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h("div", { style: { width: 346 } }, h(G.CoinRanking, {
-      title: "Ranking",
+      title: "Classifica\xE7\xE3o",
       subtitle: "Turma de sexta",
       coins: coins(6, 11, 3),
       people: ranked,
@@ -1465,7 +1466,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h("div", 
 
 ## StageRanking
 
-O ranking da sala em uma tela ligada, na horizontal, ocupando a tela toda: a lista em duas colunas, onde cabe a sala cheia. Ninguém fica em roxo, porque a TV não é de ninguém. No celular, use `CoinRanking`.
+A Classificação, o ranking da sala em uma tela ligada, na horizontal, ocupando a tela toda: a lista em duas colunas, onde cabe a sala cheia. Ninguém fica em roxo, porque a TV não é de ninguém. No celular, use `CoinRanking`.
 
 ```html
 <!-- @dsCard group="Pessoas" height=340 -->
@@ -1478,7 +1479,12 @@ O ranking da sala em uma tela ligada, na horizontal, ocupando a tela toda: a lis
 <script>const people = [{"emoji":"🦊","color":0,"name":"Bia","leader":true},{"emoji":"🐼","color":1,"name":"Caio"},{"emoji":"🦄","color":2,"name":"Duda"}];const ranked = [{"id":"Bia","place":1,"name":"Bia","emoji":"🦊","color":0,"coins":{"gold":3,"silver":1,"bronze":2}},{"id":"Caio","place":2,"name":"Caio","emoji":"🐼","color":1,"coins":{"gold":2,"silver":4,"bronze":1}},{"id":"Duda","place":3,"name":"Duda","emoji":"🦄","color":2,"coins":{"gold":1,"silver":6,"bronze":0}},{"id":"Edu","place":4,"name":"Edu","emoji":"🐸","color":3,"coins":{"gold":0,"silver":0,"bronze":0}}];
 ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h("div", { className: "palco", style: { width: 540, height: 300, display: "flex" } }, [
       h("style", { key: 1 }, ".palco>div{--unit:.42px;--type:.42px}"),
-      h(G.StageRanking, { key: 2, title: "Ranking", subtitle: "Turma de sexta", people: ranked })
+      h(G.StageRanking, {
+        key: 2,
+        title: "Classifica\xE7\xE3o",
+        subtitle: "Turma de sexta",
+        people: ranked
+      })
     ]))(React.createElement, window.GameNight, React));</script>
 </html>
 ```
