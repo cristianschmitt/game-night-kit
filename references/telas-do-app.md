@@ -339,6 +339,10 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `TelaListaCertas`: Só ler: certas e erradas
 - `PecaCartao`: Cartão do topo
 - `QuadroDestaque`: Destaque de quem venceu: celular e suporte
+- `PecaPaginas`: Páginas
+- `PecaAcerto`: Foto com certo ou errado
+- `QuadroAcerto`: Foto com certo ou errado: as opções
+- `QuadroResposta`: Só ler: a resposta de cada linha
 
 ### Outros quadros
 

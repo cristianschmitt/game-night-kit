@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Em que página você está</title>
+<script src="./support.js"></script>
+<script src="ds/gamenight/components/idioma.js"></script>
+<link rel="stylesheet" href="ds/gamenight/tokens.css">
+<link rel="stylesheet" href="ds/gamenight/components/bundle.css">
+<script src="ds/gamenight/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.92}
+@keyframes qs-pagina-sai { 0%, 22% { width: 28px; background: #A47CFF } 34%, 100% { width: 8px; background: #A9A5B8 } }
+@keyframes qs-pagina-entra { 0%, 22% { width: 8px; background: #3B374A } 34%, 100% { width: 28px; background: #A47CFF } }
+.qs-pagina-sai { animation: qs-pagina-sai 4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite }
+.qs-pagina-entra { animation: qs-pagina-entra 4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite }
+@media (prefers-reduced-motion: reduce) { .qs-pagina-sai, .qs-pagina-entra { animation: none } }
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; color: #F4F2FA; box-sizing: border-box; line-height: normal; width: 100%"><div role="img" aria-label="{{diz}}" style="height: 8px; display: flex; align-items: center; justify-content: center; gap: 8px"><sc-for list="{{pontos}}" as="p" hint-placeholder-count="4"><span class="{{p.classe}}" style="flex: none; height: 8px; width: {{p.largo}}; border-radius: 999px; background: {{p.cor}}"></span></sc-for></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"total": {"editor": "text", "default": "4"}, "atual": {"editor": "text", "default": "2"}, "$preview": {"width": 374, "height": 8}}'>
+const PADRAO = {"total": "4", "atual": "2"};
+// Which page of how many, with no words or numbers: the long purple one is this page, the light ones are behind, the dark ones are ahead.
+// "passa" shows the change to the next page, again and again, so that you can see it.
+function valores(p) {
+const total = Number(p.total) || 1, atual = Number(p.atual) || 1, passa = p.passa === '1';
+return { diz: atual + ' / ' + total, pontos: Array.from({ length: total }, (_, n) => n + 1).map((n) => ({ largo: n === atual ? '28px' : '8px', cor: n === atual ? '#A47CFF' : n < atual ? '#A9A5B8' : '#3B374A', classe: !passa ? '' : n === atual ? 'qs-pagina-sai' : n === atual + 1 ? 'qs-pagina-entra' : '' })) };
+}
+class Component extends DCLogic {
+renderVals() { const p = { ...PADRAO, ...this.props };
+return { ...p, ...valores(p) }; }
+}
+</script>
+</body>
+</html>

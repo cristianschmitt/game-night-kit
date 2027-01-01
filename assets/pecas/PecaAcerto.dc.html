@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Foto com certo ou errado</title>
+<script src="./support.js"></script>
+<script src="ds/gamenight/components/idioma.js"></script>
+<link rel="stylesheet" href="ds/gamenight/tokens.css">
+<link rel="stylesheet" href="ds/gamenight/components/bundle.css">
+<script src="ds/gamenight/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.92}
+.ja-acabou svg.rounded-full{opacity:.25}
+</style>
+</helmet>
+<div style="width: {{largura}}px; display: flex; flex-direction: column; align-items: center; font-family: 'DM Sans', sans-serif; color: #F4F2FA">{{rosto}}<span style="margin-top: 8px; font-size: 18px; line-height: 1.25; font-weight: 600; opacity: {{some}}">{{nome}}</span></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nome": {"editor": "text", "default": "Jogador 1"}, "emoji": {"editor": "text", "default": "🦊"}, "cor": {"editor": "text", "default": "0"}, "resultado": {"editor": "enum", "options": ["", "certo", "errado"], "default": "certo"}, "sobre": {"editor": "text", "default": ""}, "acabou": {"editor": "text", "default": "0"}, "foto": {"editor": "text", "default": "96"}, "$preview": {"width": 150, "height": 160}}'>
+// The app's AnswerAvatar. `sobre` is something of the game over the photo, such as a card on the forehead (`worn`, in the code), and `acabou` is who is
+// already done: the photo and the name almost go away, and the sign stays lit (`over`).
+const AGORA = () => Date.now();
+class Component extends DCLogic {
+renderVals() {
+const p = this.props, h = React.createElement, foto = Number(p.foto) || 96, acabou = p.acabou === '1', largura = Math.round(foto * 1.5), alto = p.sobre ? Math.round(foto * 1.28) : foto;
+const carta = { position: 'absolute', left: 0, right: 0, top: 0, height: Math.round(foto * 0.54), borderRadius: 12, display: 'grid', placeItems: 'center', background: acabou ? '#5F5E62' : '#FCFBF6', color: '#17151F', font: "700 20px/1 'DM Sans', sans-serif", boxShadow: '0 3px 10px rgba(0,0,0,0.4)', transform: 'rotate(-2deg)' };
+return { largura, nome: p.nome ?? 'Jogador 1', some: acabou ? '0.3' : '1',
+rosto: h('div', { className: acabou ? 'ja-acabou' : undefined, style: { position: 'relative', width: largura, height: alto } },
+h('div', { style: { position: 'absolute', bottom: 0, left: (largura - foto) / 2, width: foto, height: foto, '--photo': foto + 'px' } }, h(window.GameNight.AnswerAvatar, { name: '', emoji: p.emoji || '🦊', color: Number(p.cor) || 0, right: p.resultado === undefined || p.resultado === 'certo' ? true : p.resultado === 'errado' ? false : null, startsAt: 0, now: AGORA, still: false })),
+p.sobre && h('div', { style: carta }, p.sobre)) };
+}
+}
+</script>
+</body>
+</html>
