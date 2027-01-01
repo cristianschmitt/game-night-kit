@@ -2,7 +2,7 @@
 
 Uma seção por componente: como usar e um exemplo pronto. No exemplo, `G` é `window.GameNight`.
 
-`ActionMenu`, `AlertDialog`, `AnswerAvatar`, `AvatarEditor`, `BlockedButton`, `Button`, `Category`, `ChoiceGroup`, `CodeField`, `Coin`, `CoinCount`, `CoinRanking`, `CountIn`, `Countdown`, `Cover`, `FieldList`, `FieldSheet`, `FloatingReactions`, `GameCard`, `GlassButton`, `HandheldMessage`, `Icons`, `Input`, `LanguageFlag`, `LanguageToggle`, `LeaderIcon`, `LeaderMenu`, `MatchCard`, `MatchList`, `MatchListScreen`, `MatchListStage`, `MatchTitle`, `MatchTop`, `NavBar`, `NumberField`, `PauseVeil`, `PersonName`, `PersonPortrait`, `PersonRow`, `PlayerAvatar`, `Podium`, `Points`, `QrCode`, `Question`, `RangeSlider`, `RankingUpdate`, `ReactionRow`, `ReadyAvatar`, `ReadyPeople`, `SearchField`, `Slider`, `SocialLoginButton`, `StagePodium`, `StageRanking`, `StageTitle`, `StatusBar`, `StillInput`, `SwipeRow`, `SwitchField`, `TabBar`, `TeamLabel`, `TeamPicker`, `TvIcon`, `VoteRow`, `Wordmark`, `Writing`
+`ActionMenu`, `AlertDialog`, `AnswerAvatar`, `AvatarEditor`, `BlockedButton`, `Button`, `Category`, `ChoiceGroup`, `CodeField`, `Coin`, `CoinCount`, `CoinRanking`, `CountIn`, `Countdown`, `Cover`, `FieldList`, `FieldSheet`, `FloatingReactions`, `GameCard`, `GlassButton`, `HandheldMessage`, `Icons`, `Input`, `LanguageFlag`, `LanguageToggle`, `LeaderIcon`, `LeaderMenu`, `MatchCard`, `MatchList`, `MatchListScreen`, `MatchListStage`, `MatchTitle`, `MatchTop`, `NavBar`, `NumberField`, `PageDots`, `PauseVeil`, `PersonName`, `PersonPortrait`, `PersonRow`, `PlayerAvatar`, `Podium`, `Points`, `QrCode`, `Question`, `RangeSlider`, `RankingUpdate`, `ReactionRow`, `ReadyAvatar`, `ReadyPeople`, `SearchField`, `Slider`, `SocialLoginButton`, `StagePodium`, `StageRanking`, `StageTitle`, `StatusBar`, `StillInput`, `SwipeRow`, `SwitchField`, `TabBar`, `TeamLabel`, `TeamPicker`, `TvIcon`, `VoteRow`, `Wordmark`, `Writing`
 
 ## ActionMenu
 
@@ -73,6 +73,8 @@ Quem acertou e quem errou: a foto com o nome embaixo. Quem acerta salta, com um 
 - Com movimento reduzido, a foto fica parada, e só o selo aparece, em `startsAt`.
 - O anel e as faíscas passam da foto, até metade do tamanho dela para cada lado: não corte o que fica em volta.
 - O nome fica em uma linha, na largura que recebe. `away` é quem está ausente: só a foto apaga.
+- `over`, opcional, é quem já acabou: a foto e o nome quase somem, e o selo continua aceso.
+- `worn`, opcional, é algo do jogo sobre a foto, como uma carta na testa. Anda com ela no salto e no tremor.
 
 ```html
 <!-- @dsCard group="Pessoas" height=170 -->
@@ -826,11 +828,12 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h("div", 
 Uma lista de até 12, em qualquer jogo, de pessoas ou de palavras. O jogo diz o tipo e as partes de cada linha; o desenho e a medida são da peça.
 
 - `kind`: `one` (círculo), `many` (quadrado; `limit` é o máximo), `order` (número e barrinhas), `write` (um campo por linha) e `read`.
-- Cada item tem `text` e, se quiser, `number`, `person`, `note` (frase embaixo) e `end`, o que vai no fim, sempre à direita: `votes`, `done` e `of` (pontinhos), `correct` (bolinhas de certo e errado), `swatch` (uma cor), `gain` (pontos ganhos), `value` ou `text`. Tudo se combina, menos em `write`.
+- Cada item tem `text` e, se quiser, `number`, `person`, `note` (frase embaixo) e `end`, o que vai no fim, sempre à direita: `votes`, `done` e `of` (pontinhos), `correct` (bolinhas de certo e errado), `swatch` (uma cor), `sign` (uma resposta), `gain` (pontos ganhos), `value` ou `text`. Tudo se combina, menos em `write`.
 - `onEdit`, opcional em `order`: tocar no texto, sem arrastar, avisa qual linha corrigir, e o jogo abre a escrita nela.
 - Mais de 6 pontinhos ou bolinhas ficam em duas fileiras, metade em cada.
 - `correct` tem uma bolinha por lugar, na ordem, até 12: verde e cheia se está certa, vermelha e vazada se está errada. Pode mudar com a tela aberta, e o leitor de tela diz "4 de 10 certas". Em `mine`, fica em uma cápsula escura.
 - `swatch`, com `label`, é uma cor; `null` guarda o lugar dela, tracejado. `gain` são os pontos ganhos, em verde. Os dois têm largura fixa, e cada parte fica em uma coluna.
+- `sign`, com `label`, é uma resposta em um círculo: `right`, check verde; `wrong`, X vermelho; `neutral`, traço cinza; `tie`, traço amarelo.
 - `mine` é a linha da pessoa deste celular, em roxo, e não pode ser escolhida.
 - `locked`, depois de confirmar: nada responde ao toque, e só o escolhido fica aceso.
 - Todas as linhas têm a mesma altura, a da maior. Sem espaço, encolhem; se não basta, a lista rola, com 1/3 da próxima à vista.
@@ -1086,6 +1089,26 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G, React) => {
         }));
       });
     })(React.createElement, window.GameNight, React));</script>
+</html>
+```
+
+## PageDots
+
+Em qual de quantas, sem texto: a marca comprida, roxa, é a de agora; as claras já passaram; as escuras ainda vêm. Para uma fila que passa de um em um, até 12.
+
+- `page` começa em 1, e `of` é quantas são. A mudança desliza.
+- O leitor de tela diz "2 de 4".
+
+```html
+<!-- @dsCard group="Partida" height=60 -->
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>body{min-height:0;margin:0;padding:20px;background:var(--background)}</style>
+<div id="root"></div>
+<script>const people = [{"emoji":"🦊","color":0,"name":"Bia","leader":true},{"emoji":"🐼","color":1,"name":"Caio"},{"emoji":"🦄","color":2,"name":"Duda"}];
+ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h(G.PageDots, { page: 2, of: 4 }))(React.createElement, window.GameNight, React));</script>
 </html>
 ```
 
