@@ -2,7 +2,7 @@
 
 Uma seção por componente: como usar e um exemplo pronto. No exemplo, `G` é `window.GameNight`.
 
-`ActionMenu`, `AlertDialog`, `AnswerAvatar`, `AvatarEditor`, `BlockedButton`, `Button`, `Category`, `ChoiceGroup`, `CodeField`, `Coin`, `CoinCount`, `CoinRanking`, `CountIn`, `Countdown`, `Cover`, `FieldList`, `FieldSheet`, `FloatingReactions`, `GameCard`, `GlassButton`, `HandheldMessage`, `Icons`, `Input`, `LanguageFlag`, `LanguageToggle`, `LeaderIcon`, `LeaderMenu`, `MatchList`, `MatchListScreen`, `MatchListStage`, `MatchTitle`, `MatchTop`, `NavBar`, `NumberField`, `PauseVeil`, `PersonName`, `PersonPortrait`, `PersonRow`, `PlayerAvatar`, `Podium`, `Points`, `QrCode`, `Question`, `RangeSlider`, `RankingUpdate`, `ReactionRow`, `ReadyAvatar`, `ReadyPeople`, `SearchField`, `Slider`, `SocialLoginButton`, `StagePodium`, `StageRanking`, `StageTitle`, `StatusBar`, `StillInput`, `SwipeRow`, `SwitchField`, `TabBar`, `TeamLabel`, `TeamPicker`, `TvIcon`, `VoteRow`, `Wordmark`, `Writing`
+`ActionMenu`, `AlertDialog`, `AnswerAvatar`, `AvatarEditor`, `BlockedButton`, `Button`, `Category`, `ChoiceGroup`, `CodeField`, `Coin`, `CoinCount`, `CoinRanking`, `CountIn`, `Countdown`, `Cover`, `FieldList`, `FieldSheet`, `FloatingReactions`, `GameCard`, `GlassButton`, `HandheldMessage`, `Icons`, `Input`, `LanguageFlag`, `LanguageToggle`, `LeaderIcon`, `LeaderMenu`, `MatchCard`, `MatchList`, `MatchListScreen`, `MatchListStage`, `MatchTitle`, `MatchTop`, `NavBar`, `NumberField`, `PauseVeil`, `PersonName`, `PersonPortrait`, `PersonRow`, `PlayerAvatar`, `Podium`, `Points`, `QrCode`, `Question`, `RangeSlider`, `RankingUpdate`, `ReactionRow`, `ReadyAvatar`, `ReadyPeople`, `SearchField`, `Slider`, `SocialLoginButton`, `StagePodium`, `StageRanking`, `StageTitle`, `StatusBar`, `StillInput`, `SwipeRow`, `SwitchField`, `TabBar`, `TeamLabel`, `TeamPicker`, `TvIcon`, `VoteRow`, `Wordmark`, `Writing`
 
 ## ActionMenu
 
@@ -789,6 +789,38 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G, React) => {
 </html>
 ```
 
+## MatchCard
+
+O cartão branco do topo, logo abaixo do topo da partida, no lugar do `MatchTitle`: o assunto da tela, como um tópico, um tema ou uma dica.
+
+- A altura é sempre a mesma, 88 px. Um texto comprido quebra em linhas, e a letra só diminui, de 26 até 16 px, se ainda não couber.
+- `corner`, opcional: preenche o canto esquerdo inteiro, como uma cor.
+- `side`, opcional: algo do jogo, à esquerda, com a forma e o tamanho dele, sem corte, como a letra da rodada.
+- `detail`, opcional: uma segunda linha pequena. Sem ela por padrão.
+- `largest`: a letra começa menor, em rem.
+- Em uma tela com lista, vai em `card`, na `MatchListScreen`.
+
+```html
+<!-- @dsCard group="Partida" height=320 -->
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>body{min-height:0;margin:0;padding:20px;background:var(--background)}</style>
+<div id="root"></div>
+<script>const people = [{"emoji":"🦊","color":0,"name":"Bia","leader":true},{"emoji":"🐼","color":1,"name":"Caio"},{"emoji":"🦄","color":2,"name":"Duda"}];
+ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h("div", { className: "flex flex-col gap-3", style: { width: 374 } }, h(G.MatchCard, { text: "Comidas que voc\xEA comeria todos os dias" }), h(G.MatchCard, {
+      text: "Animal",
+      side: h("span", {
+        className: "grid size-14 place-items-center rounded-2xl bg-paper-foreground font-display text-4xl leading-none font-bold text-paper"
+      }, "M")
+    }), h(G.MatchCard, {
+      text: "Azulejo antigo",
+      corner: h("span", { style: { background: "var(--player-2)" } })
+    })))(React.createElement, window.GameNight, React));</script>
+</html>
+```
+
 ## MatchList
 
 Uma lista de até 12, em qualquer jogo, de pessoas ou de palavras. O jogo diz o tipo e as partes de cada linha; o desenho e a medida são da peça.
@@ -863,7 +895,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => {
 
 A tela inteira de uma partida com uma lista de até 12: título com instrução, a `MatchList`, quem está pronto e os botões. Use sempre que a tela for só isso.
 
-- `title` e `text` seguem a regra do `MatchTitle`.
+- `title` e `text` seguem a regra do `MatchTitle`. No lugar dos dois, `card` recebe o que o `MatchCard` aceita.
 - `list` recebe tudo que a `MatchList` aceita.
 - `ready`, opcional, recebe tudo que o `ReadyPeople` aceita.
 - Dentro vão os botões, ou a `StatusBar` no lugar deles. Sem nada, como ao escrever, a lista fica com o lugar.
