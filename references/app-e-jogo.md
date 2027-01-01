@@ -54,20 +54,23 @@ canto ficam em tracejado roxo. Pontos ganhos não aparecem em nenhuma outra tela
 
 ## O conteúdo vem do acervo
 
-Palavras, tópicos e temas são de todos os jogos do Game Night e ficam em um acervo só. **Nenhum jogo tem lista própria.** A proposta diz o
+Palavras, tópicos, temas e pares são de todos os jogos do Game Night e ficam em um acervo só. **Nenhum jogo tem lista própria.** A proposta diz o
 que o jogo precisa, no quadro O conteúdo:
 
-| Tipo    | O que é                                                               | Usos que já existem | Letras |
-| ------- | --------------------------------------------------------------------- | ------------------- | ------ |
-| Palavra | "Girafa", "Pão de queijo". Pessoas e filmes também                    | desenhar, falar     | 40     |
-| Tópico  | Algo para listar e pôr em ordem, como "Coisas que irritam no futebol" | ordenar             | 40     |
-| Tema    | Algo para completar, como "Fruta"                                     | preencher           | 40     |
+| Tipo    | O que é                                                               | Usos que já existem | Letras  |
+| ------- | --------------------------------------------------------------------- | ------------------- | ------- |
+| Palavra | "Girafa", "Pão de queijo". Pessoas e filmes também                    | desenhar, falar     | 40      |
+| Tópico  | Algo para listar e pôr em ordem, como "Coisas que irritam no futebol" | ordenar             | 40      |
+| Tema    | Algo para completar, como "Fruta"                                     | preencher           | 40      |
+| Par     | Dois extremos da mesma régua, "Cabe no bolso ↔ Não passa na porta"    | posicionar          | 22 + 22 |
 
 - **Uso:** para que o jogo quer aquilo. Se nenhum serve, proponha um novo, descrito em uma frase.
-- **Dificuldade:** diga se o jogo usa. Tópico não tem. São três, Fácil, Média e Difícil, e cada uso tem a sua: "sal" é fácil de falar e difícil de desenhar.
-- **Categorias:** Comida, Objeto, Lugar, Profissão, Esporte, Natureza e Entretenimento. Uma nova é só sugestão: ponha nas decisões da
-  proposta, para a pessoa responder. Poucas e largas funcionam melhor. Para palavras, ela precisa de 40 ou mais em cada uso e dificuldade,
+- **Dificuldade:** diga se o jogo usa. Tópico e par não têm. São três, Fácil, Média e Difícil, e cada uso tem a sua: "sal" é fácil de falar e difícil de desenhar.
+- **Categorias:** Comida, Objeto, Lugar, Profissão, Esporte, Natureza, Entretenimento e Pessoa. Par não tem categoria. Uma nova é só sugestão:
+  ponha nas decisões da proposta, para a pessoa responder. Poucas e largas funcionam melhor. Para palavras, ela precisa de 40 ou mais em cada uso e dificuldade,
   na prática umas 120, que podem ser palavras que já existem com uma categoria a mais. Só para tópicos, não há mínimo.
+- **Pessoa** é quem tem nome próprio, de verdade ou inventado: famosos, figuras da história e personagens. Gente de verdade fica só nela;
+  personagem fica também em Entretenimento. Profissão, filme e grupo não são Pessoa.
 - **Complementos:** só dois. A dica, de até 40 letras, não diz a palavra. A outra grafia é outro jeito certo de escrever. Um tipo novo também
   é sugestão.
 - **Quanto uma partida gasta:** quantos itens, com pouca e com muita gente. O que saiu descansa 24 h naquela sala, em todos os jogos, e se
@@ -86,6 +89,13 @@ Qualquer pessoa, criança ou avó, completa com dez itens curtos em 3 minutos. A
 - **Funcionam:** os pessoais, como "Profissões que eu nunca teria", e os absurdos, como "Coisas para ter em um apocalipse zumbi".
 - **Não servem:** fato com resposta certa, como "Animais mais rápidos"; o que dá as mesmas respostas de outro tópico; o que não chega a dez.
 - É só o assunto: sem instrução e sem dizer a ordem.
+
+### Um bom par
+
+São opostos de verdade, na mesma régua, com muita coisa no meio. A posição de cada coisa é opinião, e os amigos discutem onde ela fica.
+
+- **Funcionam:** situações do dia a dia e termos que todo mundo conhece, que servem para muitas dicas diferentes.
+- **Não servem:** sim ou não, como "Está vivo ↔ Está morto"; o que se mede ou se confere, como ano e preço; duas réguas diferentes.
 
 As telas precisam caber o texto mais comprido do tipo, também no celular deitado e com a sala cheia.
 
@@ -107,6 +117,9 @@ Fruta | Comida
 - Palavra: `texto | categorias | uso: dificuldade | dica (opcional)`. Tópico e tema: `texto | categorias (opcional)`.
   Tópico sem categoria só sai no Aleatório.
 - Várias categorias se separam com vírgula, e vários usos, com ponto e vírgula. Sem dificuldade, só o uso.
+- Par ainda não tem seção em `conteudo.txt`: escreva cada exemplo em uma linha que começa com `#`, como `# par: Cabe no bolso ↔ Não passa na porta`.
+- Se o conferidor da skill recusar o tipo "par" ou avisar que Pessoa é sugestão, ele é de antes dos dois. Não troque o tipo nem a
+  categoria: deixe como está e conte à pessoa.
 - Outra grafia não tem lugar na linha: anote logo abaixo, em uma linha que começa com `#`, e avise a pessoa.
 - Repetida não entra. Parecida, que só muda no acento, volta para a pessoa decidir.
 - Tudo entra como **rascunho** e só vai para as partidas depois que uma pessoa revisa. Não diga quantos itens o acervo já tem: você não sabe.
@@ -127,7 +140,7 @@ O app está ficando pronto para português e inglês, e **todo jogo novo nasce n
 
 - **Segue o celular de cada pessoa:** o nome, a capa, o tutorial, os Ajustes e as telas da partida. Na mesma sala pode haver celulares nos dois
   idiomas, então nenhuma regra depende de todos lerem a mesma frase.
-- **Segue a sala:** o conteúdo. Cada sala tem um idioma, escolhido ao criar, e recebe palavras, tópicos e temas só dele. O inglês é uma
+- **Segue a sala:** o conteúdo. Cada sala tem um idioma, escolhido ao criar, e recebe palavras, tópicos, temas e pares só dele. O inglês é uma
   lista própria, não uma tradução: o que uma criança brasileira conhece, uma americana pode não conhecer. A proposta não a escreve.
 - **O jogo depende da língua?** Letras, rimas, sílabas, artigos, ordem alfabética: diga na proposta o que muda em inglês. Se só funciona em um
   idioma, isso é uma decisão da pessoa.
@@ -171,7 +184,7 @@ Limites do tutorial, para caber e para alguém ler: Resumo com uma figura, a ide
 passos, até 4 detalhes em cada, e até 2 opcionais no fim. Pontuação com uma frase, 1 a 3 grupos de até 6 linhas (ou tabela de até 4
 colunas), um exemplo de até 5 linhas e até 4 casos especiais.
 
-Palavras, tópicos, temas e perguntas: veja "O conteúdo vem do acervo", acima.
+Palavras, tópicos, temas, pares e perguntas: veja "O conteúdo vem do acervo", acima.
 
 ## O que costuma dar certo na partida
 
