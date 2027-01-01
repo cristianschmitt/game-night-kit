@@ -149,6 +149,7 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `PagPerfilSemConta`: 7 Perfil, sem login
 - `PagPerfilFim`: 7 Perfil, com conta, no fim da página
 - `PagEditar`: 7.1 Editar perfil
+- `PagEditarFim`: 7.1 Editar perfil, no fim da página
 - `PagEditarPergunta`: 7.1 Voltar sem salvar pergunta antes
 - `PagHistorico`: 7.2 Histórico
 - `PagTodosJogos`: 7.3 Todos os jogos
