@@ -20,6 +20,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.92}
 </helmet>
 <div style="font-family: 'DM Sans', sans-serif; color: #F4F2FA; box-sizing: border-box; position: relative; background: #0A0912; width: {{largura}}; height: {{alturaTela}}; padding: {{margens}}; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
 <div style="flex: none; height: 50px"><dc-import name="PecaTopo" letra="{{j.letra}}" titulo="{{j.rodada}}" subtitulo="{{j.parte}}" segundos="{{j.segundos}}" menu="{{j.menu}}" hint-size="374px,50px"></dc-import></div>
+<sc-if value="{{cartao}}" hint-placeholder-val="{{false}}"><div style="flex: none"><dc-import name="PecaCartao" texto="{{cartao}}" letra="{{j.cartaoLetra}}" hint-size="374px,88px"></dc-import></div></sc-if>
 <sc-if value="{{pede}}" hint-placeholder-val="{{true}}"><div style="flex: none"><dc-import name="PecaPedido" titulo="{{pede}}" texto="{{explica}}" hint-size="374px,64px"></dc-import></div></sc-if>
 <div onKeyDown="{{enter}}" style="flex: 1; min-height: 0; position: relative"><dc-import name="PecaLista" dentro="1" rotulo="{{j.rotulo}}" itens="{{itens}}" tipo="{{tipo}}" marcadas="{{marcadas}}" valores="{{valores}}" pega="{{j.pega}}" pega-y="{{j.pegaY}}" foco="{{j.foco}}" vaga="{{j.vaga}}" travada="{{travada}}" toca="{{toca}}" escreve="{{escreve}}" corrige="{{j.corrige}}" ordena="{{ordena}}" hint-size="100%,100%"></dc-import></div>
 <sc-if value="{{espera}}" hint-placeholder-val="{{false}}"><div style="flex: none"><dc-import name="PecaProntos" gente="{{j.gente}}" total="{{j.total}}" prontos="{{j.prontos}}" entra="{{j.entra}}" um="{{j.um}}" muitos="{{j.muitos}}" hint-size="374px,72px"></dc-import></div></sc-if>
@@ -32,7 +33,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.92}
 // `tipo`, `foco` and `teclado` may change while the screen is open. What the game wants to keep, it is told, and gives back:
 // `escreve(id, texto)` with `valores`, `ordena(ids)` with `itens` in that order, `envia()` with `enviado`. Without them, the screen keeps it.
 // `gente`: who shows in the ready people, as { nome, emoji, cor }, when it is not everybody. `prontos` and `entra` count in it.
-// Without `titulo`, the list starts right under the top.
+// Without `titulo`, the list starts right under the top. `cartao`, a text, puts the white card in its place, with `cartaoLetra` if there is one.
 // `corrige(id)`: a text was touched while putting in order. `tecla` is the last key of the keyboard, and `teclou()` says that it was used.
 const EXEMPLO = { rodada: 'Rodada 1 de 4', segundos: '30', titulo: 'Título', texto: 'Instrução', rotulo: 'Opções', tipo: 'uma', botao: 'Botão', enviou: 'Confirmado', tituloDepois: 'Espere os outros', textoDepois: 'Instrução', total: '4', prontos: '1 3', entra: '3', um: 'pronto', muitos: 'prontos', itens: [1, 2, 3, 4].map((n) => ({ id: 'o' + n, palavra: 'Opção ' + n })) };
 const TELAS = { comum: { l: 390, a: 844, m: '20px 8px 28px' }, pequeno: { l: 375, a: 667, m: '20px 8px 20px' } };
@@ -55,7 +56,7 @@ const botoes = enviado || !j.botao ? [] : [
 return {
 j, marcadas, enviado, largura: t.l + 'px', alturaTela: t.a + 'px', margens: teclado ? '20px 8px 280px' : t.m, teclado, tipo, valores, itens, tecla: j.tecla ?? 'enviar', enter: j.teclou && ((e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') j.teclou(); }),
 ordena: j.ordena ?? ((ids) => this.setState({ ordem: ids })), escreve: j.escreve ?? ((id, v) => this.setState({ valores: { ...valores, [id]: v } })),
-pede: (enviado && j.tituloDepois) || j.titulo, explica: (enviado && j.textoDepois) || j.texto,
+cartao: j.cartao ?? '', pede: j.cartao ? '' : (enviado && j.tituloDepois) || j.titulo, explica: (enviado && j.textoDepois) || j.texto,
 travada: enviado && tipo !== 'ler' ? '1' : '0', espera: enviado || !!j.esperaSempre,
 toca: (id) => this.setState({ marcadas: marcadas.includes(id) ? marcadas.filter((m) => m !== id) : limite ? [...marcadas, id].slice(-limite) : [...marcadas, id] }),
 botoes, rodape: enviado || botoes.length > 0,
