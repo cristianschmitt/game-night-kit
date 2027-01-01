@@ -794,17 +794,18 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G, React) => {
 Uma lista de até 12, em qualquer jogo, de pessoas ou de palavras. O jogo diz o tipo e as partes de cada linha; o desenho e a medida são da peça.
 
 - `kind`: `one` (círculo), `many` (quadrado; `limit` é o máximo), `order` (número e barrinhas), `write` (um campo por linha) e `read`.
-- Cada item tem `text` e, se quiser, `number`, `person`, `note` (frase embaixo) e `end`, o que vai no fim, sempre à direita: `votes`, `done` e `of` (pontinhos), `correct` (bolinhas de certo e errado), `value` ou `text`. Tudo se combina, menos em `write`.
+- Cada item tem `text` e, se quiser, `number`, `person`, `note` (frase embaixo) e `end`, o que vai no fim, sempre à direita: `votes`, `done` e `of` (pontinhos), `correct` (bolinhas de certo e errado), `swatch` (uma cor), `gain` (pontos ganhos), `value` ou `text`. Tudo se combina, menos em `write`.
 - `onEdit`, opcional em `order`: tocar no texto, sem arrastar, avisa qual linha corrigir, e o jogo abre a escrita nela.
 - Mais de 6 pontinhos ou bolinhas ficam em duas fileiras, metade em cada.
 - `correct` tem uma bolinha por lugar, na ordem, até 12: verde e cheia se está certa, vermelha e vazada se está errada. Pode mudar com a tela aberta, e o leitor de tela diz "4 de 10 certas". Em `mine`, fica em uma cápsula escura.
+- `swatch`, com `label`, é uma cor; `null` guarda o lugar dela, tracejado. `gain` são os pontos ganhos, em verde. Os dois têm largura fixa, e cada parte fica em uma coluna.
 - `mine` é a linha da pessoa deste celular, em roxo, e não pode ser escolhida.
 - `locked`, depois de confirmar: nada responde ao toque, e só o escolhido fica aceso.
 - Todas as linhas têm a mesma altura, a da maior. Sem espaço, encolhem; se não basta, a lista rola, com 1/3 da próxima à vista.
 - Ela ocupa o espaço que sobra, então o que está em volta precisa ter altura definida.
 
 ```html
-<!-- @dsCard group="Partida" height=1212 -->
+<!-- @dsCard group="Partida" height=1444 -->
 <!doctype html>
 <html lang="pt-BR" class="dark">
 <meta charset="utf-8">
@@ -837,6 +838,19 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => {
               {
                 correct: ["1101001110", "0100101000", "1111011101"][index].split("").map((one) => one === "1")
               }
+            ]
+          }))
+        }),
+        list({
+          label: "Cor e pontos ganhos",
+          kind: "read",
+          items: rows.map((row, index) => ({
+            ...row,
+            mine: index === 1,
+            end: [
+              { value: ["0", "1", "\u2013"][index] },
+              { swatch: ["#FE6BB7", "#FE92BF", null][index], label: "A cor que escolheu" },
+              { gain: [100, 75, 0][index] }
             ]
           }))
         })
@@ -887,7 +901,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => h("div", 
 
 A `MatchList` da TV e do celular deitado: até 12 linhas, só para ler. Todos ficam sempre à vista, sem rolar.
 
-- Cada item tem `text` e, se quiser, `number`, `person` e `end`, o que vai no fim: `done` e `of` (pontinhos), `value` ou `text`. São as mesmas partes da `MatchList`, sem `note`, sem `correct` e sem `votes`, que no suporte são da `VoteRow`.
+- Cada item tem `text` e, se quiser, `number`, `person` e `end`, o que vai no fim: `done` e `of` (pontinhos), `swatch` (uma cor), `gain` (pontos ganhos), `value` ou `text`. São as mesmas partes da `MatchList`, sem `note`, sem `correct` e sem `votes`, que no suporte são da `VoteRow`.
 - As linhas dividem a altura e são todas iguais. No celular deitado, com mais de 6, ficam em duas colunas.
 - Só no suporte: `words`, tudo o que a pessoa escreveu, com a letra de todos menor até caber; `writing`, de quem está escrevendo; `offline`, de quem perdeu a conexão. `ready` põe o sinal verde na foto, e `next` marca quem vem a seguir.
 - `beside` são duas colunas lado a lado, para uma lista que cresce: ninguém muda de lugar quando entra mais um.
