@@ -14,9 +14,9 @@ body{margin:0;background:#0A0912}
 a{color:inherit;text-decoration:none}a:hover{opacity:.92}
 </style>
 </helmet>
-<div ref="{{raiz}}" style="font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: {{letra}}; line-height: normal; box-sizing: border-box; width: {{largura}}; height: {{altura}}; padding: 0 {{fim}} 0 {{inicio}}; display: flex; align-items: center; gap: {{vao}}; border-radius: 999px; background: {{fundo}}; color: {{tinta}}"><sc-if value="{{temPessoa}}" hint-placeholder-val="{{true}}"><span style="flex: none; isolation: isolate; display: flex"><sc-for list="{{pessoas}}" as="a" hint-placeholder-count="1"><span style="position: relative; display: flex; border-radius: 50%; box-shadow: {{a.aro}}; margin-left: {{a.recuo}}"><dc-import name="PecaAvatar" nome="{{a.nome}}" emoji="{{a.emoji}}" cor="{{a.cor}}" tamanho="{{foto}}" hint-size="{{foto}}px,{{foto}}px"></dc-import></span></sc-for></span></sc-if><span style="flex: 1; min-width: 0; line-height: 1.1; overflow-wrap: anywhere">{{texto}}</span><sc-if value="{{temVotos}}" hint-placeholder-val="{{true}}"><span role="group" aria-label="{{quemVotou}}" style="flex: none; isolation: isolate; display: flex; flex-direction: row-reverse"><sc-for list="{{votos}}" as="v" hint-placeholder-count="2"><span data-voto="{{v.i}}" style="position: relative; z-index: {{v.ordem}}; margin-left: {{v.puxa}}; flex: none; display: flex; border-radius: 50%; box-shadow: 0 0 0 2px {{fundo}}"><dc-import name="PecaAvatar" nome="{{v.nome}}" emoji="{{v.emoji}}" cor="{{v.cor}}" tamanho="{{voto}}" hint-size="{{voto}}px,{{voto}}px"></dc-import></span></sc-for></span></sc-if><span style="flex: none; display: grid; justify-items: end; min-width: {{casa}}; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: {{numero}}"><sc-for list="{{conta}}" as="n" hint-placeholder-count="1"><span data-conta="{{n.i}}" style="grid-area: 1 / 1; opacity: {{n.fica}}">{{n.n}}</span></sc-for></span></div>
+<div ref="{{raiz}}" style="font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: {{letra}}; line-height: normal; box-sizing: border-box; width: {{largura}}; height: {{altura}}; padding: 0 {{fim}} 0 {{inicio}}; display: flex; align-items: center; gap: {{vao}}; border-radius: 999px; background: {{fundo}}; color: {{tinta}}; opacity: {{apaga}}; box-shadow: {{borda}}"><sc-if value="{{temPessoa}}" hint-placeholder-val="{{true}}"><span style="flex: none; isolation: isolate; display: flex"><sc-for list="{{pessoas}}" as="a" hint-placeholder-count="1"><span style="position: relative; display: flex; border-radius: 50%; box-shadow: {{a.aro}}; margin-left: {{a.recuo}}"><dc-import name="PecaAvatar" nome="{{a.nome}}" emoji="{{a.emoji}}" cor="{{a.cor}}" tamanho="{{foto}}" hint-size="{{foto}}px,{{foto}}px"></dc-import></span></sc-for></span></sc-if><span style="flex: 1; min-width: 0; line-height: 1.1; overflow-wrap: anywhere">{{texto}}</span><sc-if value="{{temVotos}}" hint-placeholder-val="{{true}}"><span role="group" aria-label="{{quemVotou}}" style="flex: none; isolation: isolate; display: flex; flex-direction: row-reverse"><sc-for list="{{votos}}" as="v" hint-placeholder-count="2"><span data-voto="{{v.i}}" style="position: relative; z-index: {{v.ordem}}; margin-left: {{v.puxa}}; flex: none; display: flex; border-radius: 50%; box-shadow: 0 0 0 2px {{fundo}}"><dc-import name="PecaAvatar" nome="{{v.nome}}" emoji="{{v.emoji}}" cor="{{v.cor}}" tamanho="{{voto}}" hint-size="{{voto}}px,{{voto}}px"></dc-import></span></sc-for></span></sc-if><span style="flex: none; display: grid; justify-items: end; min-width: {{casa}}; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: {{numero}}"><sc-for list="{{conta}}" as="n" hint-placeholder-count="1"><span data-conta="{{n.i}}" style="grid-area: 1 / 1; opacity: {{n.fica}}">{{n.n}}</span></sc-for></span></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"texto": {"editor": "text", "default": "Bia"}, "pessoas": {"editor": "text", "default": "Bia"}, "votos": {"editor": "text", "default": "Caio,Nina,Duda"}, "minha": {"editor": "text", "default": "0"}, "medida": {"editor": "enum", "options": ["celular", "deitado", "tv"], "default": "celular"}, "largura": {"editor": "text", "default": ""}, "altura": {"editor": "text", "default": ""}, "maximo": {"editor": "text", "default": ""}, "maiorTexto": {"editor": "text", "default": ""}, "ciclo": {"editor": "text", "default": ""}, "$preview": {"width": 374, "height": 64}}'>
+<script type="text/x-dc" data-dc-script data-props='{"texto": {"editor": "text", "default": "Bia"}, "pessoas": {"editor": "text", "default": "Bia"}, "votos": {"editor": "text", "default": "Caio,Nina,Duda"}, "minha": {"editor": "text", "default": "0"}, "medida": {"editor": "enum", "options": ["celular", "deitado", "tv"], "default": "celular"}, "largura": {"editor": "text", "default": ""}, "altura": {"editor": "text", "default": ""}, "maximo": {"editor": "text", "default": ""}, "maiorTexto": {"editor": "text", "default": ""}, "ciclo": {"editor": "text", "default": ""}, "destaque": {"editor": "enum", "options": ["", "vence", "perde"], "default": ""}, "corDestaque": {"editor": "text", "default": ""}, "destacaEm": {"editor": "text", "default": ""}, "$preview": {"width": 374, "height": 64}}'>
 // The people of the examples. Anybody else comes whole: "Nome|emoji|cor".
 const GENTE = { Caio: ['🐼', '#F7CF49'], Duda: ['🦄', '#239D2C'], Leo: ['🐸', '#FC0A43'], Bia: ['🦊', '#9869D5'], Nina: ['🐙', '#1A7CF5'], Rafa: ['🐯', '#FF7E19'], Téo: ['🐨', '#DBDDE6'], Lia: ['🐰', '#FA7FBC'], Gil: ['🐵', '#998162'], Mel: ['🐝', '#0AEFEE'], Ivo: ['🐧', '#E83BFC'], Ana: ['🦁', '#B2F91F'], Gabi: ['🐨', '#FC0A43'], Malu: ['🐱', '#9869D5'], Theo: ['🦁', '#FF7E19'], Tom: ['🐻', '#FC0A43'] };
 const MEDIDAS = {
@@ -42,7 +42,11 @@ if (w > cabe) { n += inteiras - 1; usado = w - (inteiras - 1) * (cabe - letra * 
 }
 return n;
 };
+// `destaque` says how a voting ended. "vence" pulses once and keeps a border of the colour the game gives, outside the row, so that nothing moves; "perde" fades. In a tie, every tied row is "vence". Empty, the row is as it always was.
+// `destacaEm` is when, inside `ciclo`. Without them, or with less motion, it is already at the end.
+const BORDA = { celular: 3, deitado: 3, tv: 5 };
 class Component extends DCLogic {
+fecho() { const { destaque, corDestaque = '#F4F2FA', medida } = this.props; return destaque === 'vence' ? { opacity: 1, transform: 'none', boxShadow: '0 0 0 ' + (BORDA[medida] ?? 3) + 'px ' + (corDestaque || '#F4F2FA') } : { opacity: destaque === 'perde' ? 0.3 : 1, transform: 'none', boxShadow: '0 0 0 0px ' + (corDestaque || '#F4F2FA') }; }
 raiz = (el) => { if (el) this.el = el; };
 quem() { return lista(this.props.votos ?? 'Caio,Nina,Duda').map((v) => { const [p, hora] = v.split(':'); return { ...pessoa(p), hora: Number(hora) }; }); }
 componentDidMount() {
@@ -67,6 +71,10 @@ const quadros = [[t, { opacity: 0, transform: 'scale(1)' }], [t + 1, { opacity: 
 if (outro) quadros.push([outro, { opacity: 1, transform: 'scale(1)' }], [outro + 1, { opacity: 0, transform: 'scale(1)' }]);
 anda(this.el.querySelector('[data-conta="' + i + '"]'), quadros);
 });
+if (this.props.destaque && this.props.destacaEm) {
+const t = Number(this.props.destacaEm), fica = this.fecho(), antes = { opacity: 1, transform: 'none', boxShadow: fica.boxShadow.replace(/0 0 0 \d+px/, '0 0 0 0px') };
+anda(this.el, [[t, antes, sai], ...(this.props.destaque === 'vence' ? [[t + 220, { ...fica, transform: 'scale(1.025)' }, 'ease-out']] : []), [t + 420, fica]]);
+}
 }
 renderVals() {
 const p = this.props, m = MEDIDAS[p.medida] ?? MEDIDAS.celular;
@@ -103,7 +111,9 @@ if (parte(letra)) { letra = letraCheia; while (letra > letraCheia * 0.5 && cheia
 }
 }
 const junto = nomes.length > 1 ? (fotos - foto) / (nomes.length - 1) : 0, fundo = minha ? '#A47CFF' : '#15131E';
+const fecho = this.fecho();
 return {
+apaga: String(fecho.opacity), borda: p.destaque === 'vence' ? fecho.boxShadow : 'none',
 raiz: this.raiz, texto, foto, voto, fundo, tinta: minha ? '#170C2E' : '#F4F2FA', temPessoa: nomes.length > 0, temVotos: n > 0,
 pessoas: nomes.map((a, i) => ({ ...a, recuo: i ? px(junto - foto) : '0', aro: nomes.length > 1 ? '0 0 0 2px ' + fundo : 'none' })),
 votos: votos.map((v, i) => ({ ...v, i, ordem: String(n - i), puxa: i < n - 1 ? px(passo - voto) : '0' })),

@@ -338,6 +338,7 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `ListaSuporteDeitadoDoze`: No celular deitado, com 12
 - `TelaListaCertas`: Só ler: certas e erradas
 - `PecaCartao`: Cartão do topo
+- `QuadroDestaque`: Destaque de quem venceu: celular e suporte
 
 ### Outros quadros
 
