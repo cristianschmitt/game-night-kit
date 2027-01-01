@@ -1777,10 +1777,11 @@ Uma linha de votação, em qualquer jogo: quem ou o quê, os votos empilhados e 
 - `votes`, na ordem de chegada. O primeiro fica à direita, por cima.
 - `list` é da lista inteira: todos os textos e o maior número de votos. Com ele, os votos têm o mesmo tamanho em todas as linhas e só se apertam quando a palavra maior precisa.
 - `mine` é a linha da pessoa deste celular. `stage` é o suporte.
+- `won`, quando a votação acaba, destaca quem venceu: a linha cresce um pouco, uma vez, e fica com uma borda por fora, no tom que o jogo escolher (`success`, `destructive`, `muted` ou `foreground`). As outras recebem `lost` e apagam. No empate, todas as empatadas recebem `won`. Sem os dois, nada muda. A borda fica fora da linha: deixe 8 px livres em volta.
 - `play`, em cada voto, dá nome a ele e ao número dele, para o jogo trazer um por um.
 
 ```html
-<!-- @dsCard group="Partida" height=300 -->
+<!-- @dsCard group="Partida" height=540 -->
 <!doctype html>
 <html lang="pt-BR" class="dark">
 <meta charset="utf-8">
@@ -1793,8 +1794,19 @@ ReactDOM.createRoot(document.getElementById("root")).render(((h, G) => {
         { text: "Miau", people: [group[4]], votes: group.slice(5, 8) },
         { text: "Mico-le\xE3o-dourado", people: [group[1]], votes: group.filter((_, i) => i !== 1) },
         { text: "Mula", people: [group[2], group[3]], votes: [], mine: !0 }
-      ], list = { texts: rows.map(({ text }) => text), most: 11 };
-      return h("div", { style: { display: "grid", width: "100%", maxWidth: 374, gridAutoRows: 64, gap: 8 } }, rows.map((row) => h(G.VoteRow, { key: row.text, ...row, list })));
+      ], over = [
+        { text: "Sim", votes: group.slice(0, 1), lost: !0 },
+        { text: "N\xE3o", votes: [], lost: !0 },
+        { text: "Indiferente", votes: group.slice(1, 4), won: "muted" }
+      ], all = (some, most) => h("div", { style: { display: "grid", width: "100%", maxWidth: 374, gridAutoRows: 64, gap: 8 } }, some.map((row) => h(G.VoteRow, {
+        key: row.text,
+        ...row,
+        list: { texts: some.map(({ text }) => text), most }
+      })));
+      return h("div", { style: { display: "grid", width: "100%", gap: 24 } }, [
+        all(rows, 11),
+        all(over, 3)
+      ]);
     })(React.createElement, window.GameNight, React));</script>
 </html>
 ```
