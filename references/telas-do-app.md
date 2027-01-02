@@ -130,6 +130,9 @@ Nada disto se desenha em um jogo novo: o app já tem.
 - `PagPontuacaoDoze`: 5.3 Pontuação da rodada, com 12
 - `CelTvPontuacao`: 5.3 Pontuação da rodada: celular
 - `TvPontuacao`: 5.3 Pontuação da rodada: tablet ou TV
+- `PagEspera`: 5 Espera: entra na próxima rodada
+- `PagEsperaPartida`: 5 Espera: era a última rodada
+- `PagEsperaCheia`: 5 Espera: partida cheia
 
 ### 6 Resultado
 
